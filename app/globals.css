@@ -1,28 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #111827;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --card-border: rgba(220, 38, 38, 0.12);
-  --card-shadow: rgba(0, 0, 0, 0.05);
-  --glow-color: rgba(239, 68, 68, 0.15);
-}
-
-.dark {
-  --background: #07070a;
-  --foreground: #f3f4f6;
-  --card-bg: rgba(15, 15, 22, 0.7);
-  --card-border: rgba(239, 68, 68, 0.2);
-  --card-shadow: rgba(0, 0, 0, 0.5);
-  --glow-color: rgba(239, 68, 68, 0.25);
+  --background: #06070a;
+  --foreground: #f4f4f5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
-  --font-poppins: var(--font-poppins);
+  --font-display: var(--font-jakarta);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -32,123 +23,26 @@ body {
   overflow-x: hidden;
 }
 
-/* ── Luxury Card Utilities ── */
-.glass-card {
-  background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--card-border);
-  box-shadow: 0 4px 24px var(--card-shadow), 0 1px 4px rgba(220, 38, 38, 0.05);
+.studio-grid-bg {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.glass-card:hover {
-  border-color: rgba(239, 68, 68, 0.35);
-}
-
-.glass-strong {
-  background: var(--card-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--card-border);
-  box-shadow: 0 12px 40px var(--card-shadow), 0 2px 10px rgba(220, 38, 38, 0.1);
-}
-
-.glass-nav {
-  background: rgba(7, 7, 10, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(239, 68, 68, 0.15);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-}
-
-/* ── High-Contrast Gradient Text ── */
-.gradient-text {
-  background: linear-gradient(135deg, #ff4d4d 0%, #ef4444 45%, #b91c1c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-text-silver {
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Glow Button & Controls ── */
-.glow-btn {
-  box-shadow: 0 0 25px rgba(239, 68, 68, 0.35), 0 4px 15px var(--card-shadow);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glow-btn:hover {
-  box-shadow: 0 0 45px rgba(239, 68, 68, 0.6), 0 0 80px rgba(220, 38, 38, 0.3), 0 4px 15px var(--card-shadow);
-  transform: translateY(-1px);
-}
-
-/* ── Ambient Background Pattern ── */
-.bg-grid-ambient {
-  background-image: radial-gradient(rgba(239, 68, 68, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-/* ── Modern Scrollbar ── */
 ::-webkit-scrollbar {
   width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #07070a;
+  background: #090a0f;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #ef4444, #991b1b);
-  border-radius: 4px;
+  background: #27272a;
+  border-radius: 9999px;
 }
 
-html {
-  scroll-behavior: smooth;
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
 }
-
-/* ── Keyframe Animations ── */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes float-rev {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(12px); }
-}
-
-@keyframes orb-pulse {
-  0%, 100% { opacity: 0.25; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(1.08); }
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-.animate-float     { animation: float 4s ease-in-out infinite; }
-.animate-float-rev { animation: float-rev 5s ease-in-out infinite; }
-.animate-orb       { animation: orb-pulse 7s ease-in-out infinite; }
-.animate-shimmer   { animation: shimmer 2.5s infinite; }
-
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 25s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
