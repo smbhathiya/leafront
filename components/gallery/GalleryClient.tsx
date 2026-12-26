@@ -30,6 +30,7 @@ import {
   UtensilsCrossed,
   Zap,
 } from "lucide-react";
+import { GITHUB_URL } from "../../lib/site";
 import { BUSINESS_CATEGORIES } from "../../lib/templates/categories";
 import { TEMPLATES, getTemplateById } from "../../lib/templates/registry";
 import { CATEGORY_DEFAULTS } from "../../lib/templates/defaults";
@@ -513,7 +514,7 @@ export default function GalleryClient() {
 
           <div className="flex items-center gap-2.5">
             <a
-              href="https://github.com"
+              href={GITHUB_URL}
               target="_blank"
               rel="noreferrer"
               className="hidden items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white sm:inline-flex"

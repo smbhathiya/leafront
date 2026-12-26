@@ -65,11 +65,11 @@ export async function buildNextProjectZip(
       dev: "next dev",
       build: "next build",
       start: "next start",
-      lint: "next lint",
+      lint: "eslint .",
     },
     dependencies: {
       "lucide-react": "^0.556.0",
-      next: "^16.4.0",
+      next: "^16.5.3",
       react: "^19.3.0",
       "react-dom": "^19.3.0",
     },
@@ -78,6 +78,8 @@ export async function buildNextProjectZip(
       "@types/node": "^22.0.0",
       "@types/react": "^19.3.0",
       "@types/react-dom": "^19.3.0",
+      eslint: "^9.39.5",
+      "eslint-config-next": "^16.5.3",
       tailwindcss: "^4.3.3",
       typescript: "^5.9.3",
     },
@@ -110,6 +112,17 @@ export default nextConfig;
 };
 
 export default config;
+`
+  );
+
+  // eslint.config.mjs
+  add(
+    "eslint.config.mjs",
+    `import nextConfig from "eslint-config-next";
+
+const eslintConfig = [...nextConfig];
+
+export default eslintConfig;
 `
   );
 

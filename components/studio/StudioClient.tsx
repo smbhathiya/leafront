@@ -29,7 +29,8 @@ import { TEMPLATES, getTemplateById, getTemplatesByCategory } from "../../lib/te
 import { CATEGORY_DEFAULTS } from "../../lib/templates/defaults";
 import { BUSINESS_CATEGORIES, getCategoryById } from "../../lib/templates/categories";
 import { BusinessCategoryId, BusinessData } from "../../lib/templates/types";
-import TemplateRenderer from "../templates/TemplateRenderer";
+import PreviewFrame from "./PreviewFrame";
+import { useStudioData } from "./StudioDraftProvider";
 
 type EditorTab = "brand" | "about" | "offerings" | "pricing" | "contact";
 type ViewportMode = "desktop" | "tablet" | "mobile";
@@ -46,10 +47,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
     [template.category]
   );
 
-  const [data, setData] = useState<BusinessData>(() => ({
-    ...CATEGORY_DEFAULTS[template.category],
-    accentColor: template.defaultAccent,
-  }));
+  const [data, setData] = useStudioData(template);
 
   const [activeTab, setActiveTab] = useState<EditorTab>("brand");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
@@ -67,10 +65,6 @@ export default function StudioClient({ templateId }: { templateId: string }) {
   function handleCategorySwitch(newCategory: BusinessCategoryId) {
     const first = getTemplatesByCategory(newCategory)[0];
     if (first) {
-      setData({
-        ...CATEGORY_DEFAULTS[newCategory],
-        accentColor: first.defaultAccent,
-      });
       router.push(`/studio/${first.id}`);
     }
   }
@@ -78,18 +72,14 @@ export default function StudioClient({ templateId }: { templateId: string }) {
   function handleTemplateSwitch(newTemplateId: string) {
     const target = getTemplateById(newTemplateId);
     if (!target) return;
-    setData((prev) => ({
-      ...prev,
-      accentColor: target.defaultAccent,
-    }));
     router.push(`/studio/${target.id}`);
   }
 
   function handleReset() {
-    setData({
+    setData(() => ({
       ...CATEGORY_DEFAULTS[template.category],
       accentColor: template.defaultAccent,
-    });
+    }));
     showToast("Reset to template defaults");
   }
 
@@ -816,9 +806,9 @@ export default function StudioClient({ templateId }: { templateId: string }) {
         )}
 
         {/* Right Live Preview Stage */}
-        <main className="studio-dot-bg flex flex-1 flex-col items-center overflow-auto bg-[#0C0E14] p-3 sm:p-5">
+        <main className="studio-dot-bg flex min-w-0 flex-1 flex-col items-center overflow-hidden bg-[#0C0E14] p-3 sm:p-5">
           <div
-            className="w-full overflow-hidden rounded-2xl border border-white/12 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.85)] transition-all duration-300 ease-out"
+            className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-white/12 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.85)] transition-all duration-300 ease-out"
             style={{
               maxWidth:
                 viewport === "mobile"
@@ -829,7 +819,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
             }}
           >
             {/* macOS Browser Chrome */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#12141D] px-4 py-2.5 text-[11px] text-zinc-400">
+            <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#12141D] px-4 py-2.5 text-[11px] text-zinc-400">
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -852,9 +842,11 @@ export default function StudioClient({ templateId }: { templateId: string }) {
             </div>
 
             {/* Live Rendered Template */}
-            <div className="max-h-[calc(100vh-124px)] overflow-y-auto">
-              <TemplateRenderer templateId={template.id} data={data} />
-            </div>
+            <PreviewFrame
+              templateId={template.id}
+              data={data}
+              desktop={viewport === "desktop"}
+            />
           </div>
         </main>
       </div>

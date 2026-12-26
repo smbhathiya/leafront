@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE_URL } from "../lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "LaunchCraft — Free Open-Source Business Website Templates & Next.js Generator",
   description:
     "Browse 30 modern, non-generic website templates across 10 business types. Customize your business data live and download a complete, MIT-licensed Next.js project as a ZIP file — 100% free.",

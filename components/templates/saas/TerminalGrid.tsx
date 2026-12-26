@@ -118,7 +118,7 @@ console.log(res.status); // "200 OK"`}</code>
       <section id="modules" className="mx-auto max-w-6xl border-x border-white/10">
         <div className="border-b border-white/10 p-8">
           <p className="font-mono text-xs uppercase" style={{ color: accent }}>
-            // {data.offeringsLabel}
+            {"// "}{data.offeringsLabel}
           </p>
           <h2
             className="mt-2 text-3xl font-bold text-white"
@@ -152,7 +152,7 @@ console.log(res.status); // "200 OK"`}</code>
         <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-white/10 border-x border-white/10 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
           <div className="p-8 lg:p-10">
             <p className="font-mono text-xs uppercase" style={{ color: accent }}>
-              // {data.aboutLabel}
+              {"// "}{data.aboutLabel}
             </p>
             <h2
               className="mt-2 text-3xl font-bold text-white"
@@ -179,7 +179,7 @@ console.log(res.status); // "200 OK"`}</code>
       <section id="pricing" className="mx-auto max-w-6xl border-x border-white/10">
         <div className="border-b border-white/10 p-8">
           <p className="font-mono text-xs uppercase" style={{ color: accent }}>
-            // {data.pricingLabel}
+            {"// "}{data.pricingLabel}
           </p>
           <h2
             className="mt-2 text-3xl font-bold text-white"
