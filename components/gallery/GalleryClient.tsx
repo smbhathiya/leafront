@@ -9,9 +9,13 @@ import {
   Check,
   Code2,
   Compass,
+  Copy,
   Cpu,
   Download,
   Dumbbell,
+  Eye,
+  FileCode2,
+  FolderOpen,
   Github,
   GraduationCap,
   HeartPulse,
@@ -22,11 +26,12 @@ import {
   ShoppingBag,
   Sparkles,
   Sun,
+  Terminal,
   UtensilsCrossed,
   Zap,
 } from "lucide-react";
 import { BUSINESS_CATEGORIES } from "../../lib/templates/categories";
-import { TEMPLATES } from "../../lib/templates/registry";
+import { TEMPLATES, getTemplateById } from "../../lib/templates/registry";
 import { CATEGORY_DEFAULTS } from "../../lib/templates/defaults";
 import { BusinessCategoryId, TemplateMeta } from "../../lib/templates/types";
 
@@ -43,107 +48,353 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   Compass,
 };
 
+const HERO_SPOTLIGHT_IDS = [
+  "saas-obsidian-kinetic",
+  "restaurant-noir-tasting",
+  "agency-swiss-brutalist",
+  "realestate-marble-bronze",
+];
+
+type PreviewVariant = "bento" | "terminal" | "editorial" | "brutalist" | "organic";
+
+function getPreviewVariant(t: TemplateMeta): PreviewVariant {
+  if (
+    t.id.includes("terminal") ||
+    t.id.includes("cryo") ||
+    t.id.includes("hardware") ||
+    t.id.includes("ledger")
+  ) {
+    return "terminal";
+  }
+  if (
+    t.id.includes("brutalist") ||
+    t.id.includes("iron") ||
+    t.id.includes("izakaya") ||
+    t.id.includes("summit")
+  ) {
+    return "brutalist";
+  }
+  if (
+    t.id.includes("noir") ||
+    t.id.includes("ivory") ||
+    t.id.includes("gallery") ||
+    t.id.includes("marble") ||
+    t.id.includes("lumiere") ||
+    t.id.includes("atelier") ||
+    t.id.includes("sovereign") ||
+    t.id.includes("monolith") ||
+    t.id.includes("sanctuary")
+  ) {
+    return "editorial";
+  }
+  if (
+    t.id.includes("matcha") ||
+    t.id.includes("serene") ||
+    t.id.includes("solstice") ||
+    t.id.includes("botanical") ||
+    t.id.includes("mentor")
+  ) {
+    return "organic";
+  }
+  return "bento";
+}
+
 function TemplateCardPreview({ template }: { template: TemplateMeta }) {
   const defaults = CATEGORY_DEFAULTS[template.category];
-  const [bg, surface, accent, text] = template.palette;
+  const [bg, surface, accent, secondary] = template.palette;
+  const variant = getPreviewVariant(template);
+  const fg = template.isDark ? "#ffffff" : "#111111";
+  const muted = template.isDark ? "rgba(255,255,255,0.6)" : "rgba(17,17,17,0.58)";
 
   return (
     <div
-      className="relative h-52 w-full overflow-hidden border-b border-white/10 transition-transform duration-500 group-hover:scale-[1.02]"
+      className="relative h-56 w-full overflow-hidden border-b border-white/[0.08]"
       style={{ backgroundColor: bg }}
     >
-      {/* Subtle hero backdrop image with rich overlay */}
+      {/* Subtle hero backdrop */}
       <img
         src={defaults.heroImage}
         alt={template.name}
-        className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 group-hover:scale-105"
+        className="absolute inset-0 h-full w-full object-cover opacity-25 transition-transform duration-700 ease-out group-hover:scale-105"
       />
+
+      {/* Variant-specific atmospheric backdrop */}
       <div
         className="absolute inset-0"
         style={{
-          background: template.isDark
-            ? `linear-gradient(135deg, ${bg}ee 15%, ${bg}aa 55%, ${accent}33 100%)`
-            : `linear-gradient(135deg, ${bg}f2 25%, ${bg}cc 65%, ${accent}25 100%)`,
+          background:
+            variant === "bento"
+              ? `radial-gradient(circle at 80% 10%, ${accent}40, transparent 55%), linear-gradient(180deg, ${bg}cc 0%, ${bg}f5 100%)`
+              : variant === "brutalist"
+              ? `linear-gradient(135deg, ${bg}ee 35%, ${bg}c8 100%)`
+              : `linear-gradient(135deg, ${bg}f0 20%, ${bg}bf 65%, ${accent}22 100%)`,
         }}
       />
 
-      {/* Miniature realistic browser composition */}
-      <div className="relative z-10 flex h-full flex-col justify-between p-4">
-        {/* Mini Navbar */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: accent }}
-            />
-            <span
-              className="text-[10px] font-bold tracking-widest uppercase"
-              style={{ color: template.isDark ? "#ffffff" : "#111111" }}
-            >
-              {defaults.logoText}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span
-              className="rounded-full px-2 py-0.5 text-[9px] font-medium backdrop-blur-md"
-              style={{
-                backgroundColor: template.isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)",
-                color: template.isDark ? "#e4e4e7" : "#27272a",
-              }}
-            >
-              {template.aesthetic}
-            </span>
-          </div>
+      {/* Top mini browser chrome dots */}
+      <div className="relative z-10 flex items-center justify-between border-b border-current/10 px-3.5 py-2" style={{ color: fg }}>
+        <div className="flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full opacity-40" style={{ backgroundColor: fg }} />
+          <span className="h-1.5 w-1.5 rounded-full opacity-40" style={{ backgroundColor: fg }} />
+          <span className="h-1.5 w-1.5 rounded-full opacity-40" style={{ backgroundColor: fg }} />
         </div>
+        <span
+          className="text-[9px] font-bold tracking-[0.18em] uppercase opacity-80"
+          style={{ color: fg }}
+        >
+          {defaults.logoText}
+        </span>
+        <span
+          className="rounded-full px-1.5 py-0.5 text-[8px] font-semibold"
+          style={{
+            backgroundColor: template.isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)",
+            color: muted,
+          }}
+        >
+          {template.isDark ? "Dark" : "Light"}
+        </span>
+      </div>
 
-        {/* Mini Hero Headline */}
-        <div className="my-auto max-w-[90%] space-y-1.5">
-          <div
-            className="inline-block rounded-full px-2 py-0.5 text-[8px] font-semibold uppercase tracking-wider"
-            style={{
-              backgroundColor: `${accent}25`,
-              color: template.isDark ? accent : text,
-              border: `1px solid ${accent}45`,
-            }}
-          >
-            {template.fonts.display}
-          </div>
-          <h4
-            className="line-clamp-2 text-lg leading-tight font-bold tracking-tight"
-            style={{ color: template.isDark ? "#ffffff" : "#111111" }}
-          >
-            {defaults.heroHeadline}
-          </h4>
-        </div>
-
-        {/* Mini Bottom Bento / Feature Strip */}
-        <div className="grid grid-cols-3 gap-1.5">
-          {defaults.stats.slice(0, 3).map((stat, idx) => (
-            <div
-              key={idx}
-              className="rounded-md px-2 py-1.5 backdrop-blur-md"
-              style={{
-                backgroundColor: template.isDark ? `${surface}cc` : `${surface}e6`,
-                border: template.isDark
-                  ? "1px solid rgba(255,255,255,0.08)"
-                  : "1px solid rgba(0,0,0,0.08)",
-              }}
-            >
-              <div
-                className="text-[10px] font-bold"
-                style={{ color: template.isDark ? "#ffffff" : "#111111" }}
-              >
-                {stat.value}
+      {/* Distinct Miniature Layout per Aesthetic */}
+      <div className="relative z-10 flex h-[calc(100%-30px)] flex-col justify-between p-4">
+        {variant === "terminal" && (
+          <>
+            <div className="grid grid-cols-12 items-center gap-2.5">
+              <div className="col-span-7 space-y-1.5">
+                <div className="font-mono text-[8px] uppercase" style={{ color: accent }}>
+                  ● LIVE TELEMETRY
+                </div>
+                <div
+                  className="line-clamp-2 text-sm leading-snug font-bold"
+                  style={{ color: fg }}
+                >
+                  {defaults.heroHeadline}
+                </div>
               </div>
               <div
-                className="truncate text-[8px]"
-                style={{ color: template.isDark ? "#a1a1aa" : "#52525b" }}
+                className="col-span-5 rounded-md border p-2 font-mono text-[7px] leading-relaxed"
+                style={{
+                  borderColor: `${accent}44`,
+                  backgroundColor: template.isDark ? "rgba(0,0,0,0.55)" : "rgba(255,255,255,0.85)",
+                  color: muted,
+                }}
               >
-                {stat.label}
+                <div style={{ color: accent }}>$ deploy --edge</div>
+                <div>status: 200 OK</div>
+                <div>p99: 38ms</div>
               </div>
             </div>
-          ))}
-        </div>
+            <div className="grid grid-cols-3 gap-1.5 font-mono">
+              {defaults.stats.slice(0, 3).map((s, i) => (
+                <div
+                  key={i}
+                  className="border px-2 py-1"
+                  style={{
+                    borderColor: template.isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.12)",
+                    backgroundColor: `${surface}cc`,
+                  }}
+                >
+                  <div className="text-[9px] font-bold" style={{ color: accent }}>
+                    {s.value}
+                  </div>
+                  <div className="truncate text-[7px]" style={{ color: muted }}>
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {variant === "brutalist" && (
+          <>
+            <div className="space-y-1.5">
+              <span
+                className="inline-block border px-1.5 py-0.5 text-[8px] font-extrabold uppercase"
+                style={{
+                  backgroundColor: accent,
+                  color: "#111111",
+                  borderColor: "#111111",
+                }}
+              >
+                {template.aesthetic}
+              </span>
+              <div
+                className="line-clamp-2 text-base leading-[1.02] font-black tracking-tight uppercase"
+                style={{ color: fg }}
+              >
+                {defaults.heroHeadline}
+              </div>
+            </div>
+            <div
+              className="grid grid-cols-3 border"
+              style={{ borderColor: template.isDark ? "rgba(255,255,255,0.22)" : "#111111" }}
+            >
+              {defaults.stats.slice(0, 3).map((s, i) => (
+                <div
+                  key={i}
+                  className="px-2 py-1.5"
+                  style={{
+                    borderRight:
+                      i < 2
+                        ? `1px solid ${template.isDark ? "rgba(255,255,255,0.22)" : "#111111"}`
+                        : undefined,
+                    backgroundColor: i === 0 ? accent : "transparent",
+                    color: i === 0 ? "#111111" : fg,
+                  }}
+                >
+                  <div className="text-[10px] font-black">{s.value}</div>
+                  <div className="truncate text-[7px] uppercase opacity-75">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {variant === "editorial" && (
+          <>
+            <div className="grid grid-cols-12 items-center gap-3">
+              <div className="col-span-7 space-y-1.5">
+                <div
+                  className="text-[8px] tracking-[0.2em] uppercase"
+                  style={{ color: accent }}
+                >
+                  {template.fonts.display}
+                </div>
+                <div
+                  className="line-clamp-2 text-base leading-tight font-medium italic"
+                  style={{ color: fg, fontFamily: "Georgia, serif" }}
+                >
+                  {defaults.heroHeadline}
+                </div>
+              </div>
+              <div
+                className="col-span-5 overflow-hidden border p-1"
+                style={{ borderColor: `${accent}55` }}
+              >
+                <img
+                  src={defaults.secondaryImage || defaults.heroImage}
+                  alt={template.name}
+                  className="h-16 w-full object-cover"
+                />
+              </div>
+            </div>
+            <div
+              className="flex items-center justify-between border-t pt-2 text-[9px]"
+              style={{ borderColor: `${fg}1f`, color: muted }}
+            >
+              <span className="truncate">{defaults.offerings[0]?.title}</span>
+              <span className="font-semibold" style={{ color: accent }}>
+                {defaults.offerings[0]?.price || defaults.stats[0]?.value}
+              </span>
+            </div>
+          </>
+        )}
+
+        {variant === "organic" && (
+          <>
+            <div className="grid grid-cols-12 items-center gap-3">
+              <div className="col-span-7 space-y-1.5">
+                <span
+                  className="inline-block rounded-full px-2 py-0.5 text-[8px] font-semibold"
+                  style={{ backgroundColor: `${accent}20`, color: accent }}
+                >
+                  {template.aesthetic}
+                </span>
+                <div
+                  className="line-clamp-2 text-sm leading-snug font-semibold"
+                  style={{ color: fg }}
+                >
+                  {defaults.heroHeadline}
+                </div>
+              </div>
+              <div className="col-span-5 overflow-hidden rounded-t-full rounded-b-xl border-2 border-white/60 shadow-sm">
+                <img
+                  src={defaults.heroImage}
+                  alt={template.name}
+                  className="h-20 w-full object-cover"
+                />
+              </div>
+            </div>
+            <div className="flex gap-1.5">
+              {defaults.offerings.slice(0, 2).map((o) => (
+                <div
+                  key={o.id}
+                  className="flex-1 truncate rounded-full px-2.5 py-1 text-[8px] font-medium"
+                  style={{
+                    backgroundColor: `${surface}dd`,
+                    color: fg,
+                    border: `1px solid ${fg}14`,
+                  }}
+                >
+                  {o.title}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {variant === "bento" && (
+          <>
+            <div className="space-y-1.5">
+              <div
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8px] font-semibold"
+                style={{
+                  backgroundColor: `${accent}25`,
+                  color: template.isDark ? secondary : accent,
+                  border: `1px solid ${accent}44`,
+                }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: accent }} />
+                {template.aesthetic}
+              </div>
+              <div
+                className="line-clamp-2 text-sm leading-snug font-bold tracking-tight"
+                style={{ color: fg }}
+              >
+                {defaults.heroHeadline}
+              </div>
+            </div>
+            <div className="grid grid-cols-6 gap-1.5">
+              <div
+                className="col-span-4 rounded-lg p-2 backdrop-blur-md"
+                style={{
+                  backgroundColor: `${surface}cc`,
+                  border: `1px solid ${fg}15`,
+                }}
+              >
+                <div className="text-[9px] font-bold" style={{ color: fg }}>
+                  {defaults.offerings[0]?.title}
+                </div>
+                <div className="truncate text-[7px]" style={{ color: muted }}>
+                  {defaults.offerings[0]?.subtitle}
+                </div>
+              </div>
+              <div
+                className="col-span-2 flex flex-col justify-center rounded-lg p-2 text-center"
+                style={{
+                  backgroundColor: `${accent}22`,
+                  border: `1px solid ${accent}44`,
+                }}
+              >
+                <div className="text-[10px] font-extrabold" style={{ color: accent }}>
+                  {defaults.stats[0]?.value}
+                </div>
+                <div className="truncate text-[7px]" style={{ color: muted }}>
+                  {defaults.stats[0]?.label}
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Subtle Hover Action Curtain */}
+      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 shadow-xl">
+          <Eye className="h-3.5 w-3.5" />
+          Open Live Studio
+        </span>
       </div>
     </div>
   );
@@ -154,6 +405,23 @@ export default function GalleryClient() {
   const [themeFilter, setThemeFilter] = useState<"all" | "dark" | "light">("all");
   const [search, setSearch] = useState("");
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [spotlightId, setSpotlightId] = useState<string>(HERO_SPOTLIGHT_IDS[0]);
+  const [copiedCmd, setCopiedCmd] = useState(false);
+
+  const spotlightTemplate = getTemplateById(spotlightId) || TEMPLATES[0];
+  const spotlightDefaults = CATEGORY_DEFAULTS[spotlightTemplate.category];
+  const activeCategoryMeta =
+    selectedCategory === "all"
+      ? null
+      : BUSINESS_CATEGORIES.find((c) => c.id === selectedCategory);
+
+  const categoryCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const t of TEMPLATES) {
+      map[t.category] = (map[t.category] || 0) + 1;
+    }
+    return map;
+  }, []);
 
   const filteredTemplates = useMemo(() => {
     return TEMPLATES.filter((t) => {
@@ -206,31 +474,37 @@ export default function GalleryClient() {
     }
   }
 
+  function handleCopyCmd() {
+    navigator.clipboard?.writeText("npm install && npm run dev");
+    setCopiedCmd(true);
+    setTimeout(() => setCopiedCmd(false), 2000);
+  }
+
   return (
-    <div className="min-h-screen bg-[#06070A] text-zinc-100">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#06070A]/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#050609] text-zinc-100">
+      {/* Frosted Glass Navbar */}
+      <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#050609]/75 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-cyan-400 text-zinc-950 shadow-lg shadow-violet-500/20">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 text-zinc-950 shadow-lg shadow-violet-500/25">
               <Layers className="h-4 w-4 stroke-[2.5]" />
             </div>
-            <div>
-              <span className="text-base font-bold tracking-tight text-white">
+            <div className="flex items-center gap-2">
+              <span className="font-display text-base font-extrabold tracking-tight text-white">
                 LaunchCraft
               </span>
-              <span className="ml-2 hidden rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 sm:inline-block">
+              <span className="hidden rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 sm:inline-block">
                 MIT Open Source
               </span>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm text-zinc-400 md:flex">
+          <nav className="hidden items-center gap-7 text-xs font-medium text-zinc-400 md:flex">
             <a href="#templates" className="transition hover:text-white">
-              Templates (30)
+              Catalog <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-zinc-300">30</span>
             </a>
             <a href="#how-it-works" className="transition hover:text-white">
-              How It Works
+              Export Engine
             </a>
             <a href="#open-source" className="transition hover:text-white">
               MIT License
@@ -242,14 +516,14 @@ export default function GalleryClient() {
               href="https://github.com"
               target="_blank"
               rel="noreferrer"
-              className="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/20 hover:text-white sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white sm:inline-flex"
             >
               <Github className="h-3.5 w-3.5" />
-              GitHub
+              Star on GitHub
             </a>
             <Link
               href="/studio/saas-obsidian-kinetic"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-950 shadow-md shadow-white/10 transition hover:bg-zinc-200"
             >
               Open Studio
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -258,36 +532,43 @@ export default function GalleryClient() {
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero Section with Interactive Spotlight */}
       <section className="relative overflow-hidden border-b border-white/[0.06] studio-grid-bg">
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[760px] -translate-x-1/2 rounded-full bg-gradient-to-r from-violet-600/20 via-cyan-500/15 to-fuchsia-600/20 blur-[120px]" />
+        {/* Ambient spotlights */}
+        <div className="pointer-events-none absolute -top-44 left-1/2 h-[540px] w-[860px] -translate-x-1/2 rounded-full bg-gradient-to-r from-violet-600/20 via-cyan-500/15 to-fuchsia-500/20 blur-[140px]" />
 
-        <div className="relative mx-auto max-w-7xl px-4 pt-20 pb-16 sm:px-6 lg:px-8 lg:pt-28 lg:pb-20">
+        <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 lg:px-8 lg:pt-24">
           <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              100% Free Forever · MIT License · 10 Business Types · 30 Unique Templates
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              100% Free Forever · MIT License · 10 Industries · 30 Non-Generic Templates
             </div>
 
-            <h1 className="bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl lg:text-[64px] lg:leading-[1.06]">
-              Modern business websites.
+            <h1 className="font-display bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl lg:text-[66px] lg:leading-[1.04]">
+              Crafted business websites.
               <br />
-              Customize &amp; export Next.js.
+              Edit live. Export Next.js.
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Zero cookie-cutter layouts. Pick from 30 distinctive, handcrafted templates across 10
-              industries, enter your business details with instant live preview, and download a
-              complete standalone Next.js + Tailwind CSS project as a{" "}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 text-sm text-zinc-200">.zip</code>.
+              Skip generic templates. Pick from 30 distinctive, modern designs across 10 business
+              types, customize your brand and content in real time, and download a clean standalone
+              Next.js 16 + Tailwind CSS v4 project as a{" "}
+              <code className="rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-sm text-zinc-200">
+                .zip
+              </code>
+              .
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
               <a
                 href="#templates"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-white/10 transition hover:bg-zinc-200"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-zinc-950 shadow-xl shadow-white/10 transition hover:bg-zinc-200"
               >
-                Explore 30 Templates
+                Browse All 30 Templates
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link
@@ -298,58 +579,209 @@ export default function GalleryClient() {
                 Launch Live Studio
               </Link>
             </div>
+          </div>
 
-            {/* Key Metric Strip */}
-            <div className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:grid-cols-4">
-              {[
-                { val: "10", label: "Business Categories" },
-                { val: "30", label: "Unique Modern Designs" },
-                { val: "1-Click", label: "Next.js 16 ZIP Export" },
-                { val: "MIT", label: "Free Commercial Use" },
-              ].map((m) => (
-                <div key={m.label} className="text-center">
-                  <div className="text-2xl font-bold text-white">{m.val}</div>
-                  <div className="mt-0.5 text-xs text-zinc-500">{m.label}</div>
+          {/* Interactive Hero Spotlight Frame */}
+          <div className="mx-auto mt-14 max-w-5xl">
+            <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
+              {HERO_SPOTLIGHT_IDS.map((id) => {
+                const t = getTemplateById(id)!;
+                const active = t.id === spotlightTemplate.id;
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => setSpotlightId(t.id)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                      active
+                        ? "border-white/30 bg-white/12 text-white shadow-lg"
+                        : "border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-zinc-200"
+                    }`}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 rounded-full border border-white/30"
+                      style={{ backgroundColor: t.defaultAccent }}
+                    />
+                    {t.name}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="glass-panel overflow-hidden rounded-3xl p-2 shadow-2xl shadow-black/60">
+              <div
+                className="relative overflow-hidden rounded-2xl border border-white/10 transition-colors duration-500"
+                style={{ backgroundColor: spotlightTemplate.palette[0] }}
+              >
+                <img
+                  src={spotlightDefaults.heroImage}
+                  alt={spotlightTemplate.name}
+                  className="absolute inset-0 h-full w-full object-cover opacity-25 transition-all duration-700"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: spotlightTemplate.isDark
+                      ? `linear-gradient(110deg, ${spotlightTemplate.palette[0]}f2 30%, ${spotlightTemplate.palette[0]}aa 70%, ${spotlightTemplate.defaultAccent}33 100%)`
+                      : `linear-gradient(110deg, ${spotlightTemplate.palette[0]}f5 35%, ${spotlightTemplate.palette[0]}cc 75%, ${spotlightTemplate.defaultAccent}25 100%)`,
+                  }}
+                />
+
+                <div className="relative z-10 grid grid-cols-1 items-center gap-8 p-7 sm:p-10 md:grid-cols-12">
+                  <div className="md:col-span-7">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase"
+                        style={{
+                          backgroundColor: `${spotlightTemplate.defaultAccent}28`,
+                          color: spotlightTemplate.isDark
+                            ? spotlightTemplate.defaultAccent
+                            : "#111111",
+                        }}
+                      >
+                        {spotlightTemplate.aesthetic}
+                      </span>
+                      <span
+                        className="text-[11px] font-medium"
+                        style={{
+                          color: spotlightTemplate.isDark
+                            ? "rgba(255,255,255,0.6)"
+                            : "rgba(0,0,0,0.6)",
+                        }}
+                      >
+                        {spotlightTemplate.fonts.display} + {spotlightTemplate.fonts.body}
+                      </span>
+                    </div>
+
+                    <h3
+                      className="font-display mt-3 text-2xl leading-tight font-bold sm:text-4xl"
+                      style={{ color: spotlightTemplate.isDark ? "#ffffff" : "#111111" }}
+                    >
+                      {spotlightDefaults.heroHeadline}
+                    </h3>
+                    <p
+                      className="mt-3 max-w-lg text-xs leading-relaxed sm:text-sm"
+                      style={{
+                        color: spotlightTemplate.isDark
+                          ? "rgba(255,255,255,0.72)"
+                          : "rgba(17,17,17,0.7)",
+                      }}
+                    >
+                      {spotlightTemplate.description}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                      <Link
+                        href={`/studio/${spotlightTemplate.id}`}
+                        className="inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-bold shadow-lg transition hover:brightness-110"
+                        style={{
+                          backgroundColor: spotlightTemplate.defaultAccent,
+                          color:
+                            spotlightTemplate.id === "agency-swiss-brutalist" ||
+                            spotlightTemplate.id === "restaurant-noir-tasting" ||
+                            spotlightTemplate.id === "realestate-marble-bronze"
+                              ? "#0A0A0A"
+                              : "#ffffff",
+                        }}
+                      >
+                        Customize {spotlightTemplate.name}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <button
+                        onClick={() => handleQuickZip(spotlightTemplate)}
+                        className="inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold backdrop-blur-md transition"
+                        style={{
+                          borderColor: spotlightTemplate.isDark
+                            ? "rgba(255,255,255,0.2)"
+                            : "rgba(0,0,0,0.2)",
+                          color: spotlightTemplate.isDark ? "#ffffff" : "#111111",
+                        }}
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        Download Next.js ZIP
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 md:col-span-5">
+                    {spotlightDefaults.stats.map((s, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl p-4 backdrop-blur-md"
+                        style={{
+                          backgroundColor: spotlightTemplate.isDark
+                            ? "rgba(255,255,255,0.05)"
+                            : "rgba(0,0,0,0.05)",
+                          border: spotlightTemplate.isDark
+                            ? "1px solid rgba(255,255,255,0.1)"
+                            : "1px solid rgba(0,0,0,0.08)",
+                        }}
+                      >
+                        <div
+                          className="font-display text-xl font-extrabold"
+                          style={{
+                            color: spotlightTemplate.isDark ? "#ffffff" : "#111111",
+                          }}
+                        >
+                          {s.value}
+                        </div>
+                        <div
+                          className="mt-0.5 text-[10px]"
+                          style={{
+                            color: spotlightTemplate.isDark
+                              ? "rgba(255,255,255,0.55)"
+                              : "rgba(0,0,0,0.6)",
+                          }}
+                        >
+                          {s.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main Template Explorer */}
-      <section id="templates" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        {/* Search + Theme Controls */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      {/* Main Template Catalog */}
+      <section id="templates" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        {/* Header & Search Controls */}
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-widest text-violet-400 uppercase">
-              Template Catalog
+            <p className="text-xs font-bold tracking-[0.2em] text-violet-400 uppercase">
+              Curated Collection
             </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Choose your industry &amp; visual direction
+            <h2 className="font-display mt-1.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              10 business types. 30 modern designs.
             </h2>
+            <p className="mt-2 text-sm text-zinc-400">
+              {activeCategoryMeta
+                ? activeCategoryMeta.description
+                : "Every template ships with its own typography pairing, layout structure, and ready-to-run Next.js export."}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative flex-1 sm:w-64 sm:flex-none">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search templates, styles..."
-                className="w-full rounded-lg border border-white/10 bg-zinc-900/80 py-2 pr-3 pl-9 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-violet-500/60"
+                placeholder="Search styles, industries..."
+                className="w-full rounded-xl border border-white/10 bg-zinc-900/80 py-2.5 pr-3.5 pl-10 text-xs text-white placeholder-zinc-500 outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
               />
             </div>
 
-            <div className="flex items-center rounded-lg border border-white/10 bg-zinc-900/80 p-1 text-xs">
+            <div className="flex items-center rounded-xl border border-white/10 bg-zinc-900/80 p-1 text-xs">
               {(["all", "dark", "light"] as const).map((mode) => (
                 <button
                   key={mode}
                   onClick={() => setThemeFilter(mode)}
-                  className={`flex items-center gap-1 rounded-md px-2.5 py-1 font-medium capitalize transition ${
+                  className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-semibold capitalize transition ${
                     themeFilter === mode
-                      ? "bg-white text-zinc-950"
+                      ? "bg-white text-zinc-950 shadow-sm"
                       : "text-zinc-400 hover:text-white"
                   }`}
                 >
@@ -363,16 +795,25 @@ export default function GalleryClient() {
         </div>
 
         {/* 10 Business Category Pills */}
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
+        <div className="no-scrollbar mt-7 flex gap-2 overflow-x-auto pb-2">
           <button
             onClick={() => setSelectedCategory("all")}
-            className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition ${
               selectedCategory === "all"
-                ? "border-white bg-white text-zinc-950"
+                ? "border-white bg-white text-zinc-950 shadow-md shadow-white/10"
                 : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white"
             }`}
           >
-            All Industries ({TEMPLATES.length})
+            All Industries
+            <span
+              className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                selectedCategory === "all"
+                  ? "bg-zinc-950/15 text-zinc-950"
+                  : "bg-white/10 text-zinc-400"
+              }`}
+            >
+              {TEMPLATES.length}
+            </span>
           </button>
 
           {BUSINESS_CATEGORIES.map((cat) => {
@@ -384,45 +825,46 @@ export default function GalleryClient() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition ${
                   active
-                    ? "border-violet-400 bg-violet-500/20 text-white"
-                    : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white"
+                    ? "border-violet-400/70 bg-violet-500/20 text-white shadow-md shadow-violet-500/15"
+                    : "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/25 hover:text-white"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {cat.shortName}
+                <span className="text-[10px] opacity-60">{categoryCounts[cat.id] || 0}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Results Count */}
-        <div className="mt-6 flex items-center justify-between text-xs text-zinc-500">
+        {/* Results bar */}
+        <div className="mt-5 flex items-center justify-between text-xs text-zinc-500">
           <span>
             Showing <strong className="text-zinc-200">{filteredTemplates.length}</strong> of{" "}
             {TEMPLATES.length} templates
           </span>
-          {selectedCategory !== "all" && (
+          {(selectedCategory !== "all" || themeFilter !== "all" || search.trim()) && (
             <button
               onClick={() => {
                 setSelectedCategory("all");
                 setThemeFilter("all");
                 setSearch("");
               }}
-              className="text-violet-400 hover:underline"
+              className="font-medium text-violet-400 hover:text-violet-300 hover:underline"
             >
-              Reset filters
+              Clear all filters
             </button>
           )}
         </div>
 
         {/* Template Grid */}
-        <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredTemplates.map((template) => {
             const cat = BUSINESS_CATEGORIES.find((c) => c.id === template.category);
             return (
-              <div
+              <article
                 key={template.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/80 transition duration-300 hover:border-white/25 hover:shadow-2xl hover:shadow-violet-500/10"
+                className="glass-panel glass-panel-hover group flex flex-col overflow-hidden rounded-2xl"
               >
                 <Link href={`/studio/${template.id}`} className="block overflow-hidden">
                   <TemplateCardPreview template={template} />
@@ -431,14 +873,14 @@ export default function GalleryClient() {
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-medium text-violet-400">
+                      <span className="text-[11px] font-semibold text-violet-400">
                         {cat?.name}
                       </span>
                       <div className="flex items-center gap-1">
                         {template.palette.map((hex, i) => (
                           <span
                             key={i}
-                            className="h-3 w-3 rounded-full border border-white/20"
+                            className="h-3 w-3 rounded-full border border-white/25 shadow-sm"
                             style={{ backgroundColor: hex }}
                             title={hex}
                           />
@@ -446,14 +888,14 @@ export default function GalleryClient() {
                       </div>
                     </div>
 
-                    <h3 className="mt-1.5 text-lg font-bold text-white">
+                    <h3 className="font-display mt-1.5 text-lg font-bold tracking-tight text-white">
                       {template.name}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">
                       {template.description}
                     </p>
 
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
                       {template.tags.map((tag) => (
                         <span
                           key={tag}
@@ -468,7 +910,7 @@ export default function GalleryClient() {
                   <div className="mt-5 flex items-center gap-2 border-t border-white/[0.07] pt-4">
                     <Link
                       href={`/studio/${template.id}`}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-zinc-200"
                     >
                       Customize Live
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -477,21 +919,21 @@ export default function GalleryClient() {
                     <button
                       onClick={() => handleQuickZip(template)}
                       disabled={downloadingId === template.id}
-                      title="Download default Next.js project ZIP"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-white/30 hover:bg-white/[0.08] disabled:opacity-50"
+                      title="Download standalone Next.js ZIP"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-xs font-semibold text-zinc-200 transition hover:border-white/30 hover:bg-white/[0.09] disabled:opacity-50"
                     >
                       <Download className="h-3.5 w-3.5" />
                       {downloadingId === template.id ? "..." : "ZIP"}
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
 
         {filteredTemplates.length === 0 && (
-          <div className="mt-12 rounded-2xl border border-white/10 bg-zinc-900/40 p-12 text-center">
+          <div className="glass-panel mt-12 rounded-2xl p-12 text-center">
             <p className="text-sm text-zinc-400">No templates matched your current filter.</p>
             <button
               onClick={() => {
@@ -499,7 +941,7 @@ export default function GalleryClient() {
                 setThemeFilter("all");
                 setSearch("");
               }}
-              className="mt-4 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-zinc-950"
+              className="mt-4 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-zinc-950"
             >
               Show All 30 Templates
             </button>
@@ -507,77 +949,142 @@ export default function GalleryClient() {
         )}
       </section>
 
-      {/* How It Works */}
+      {/* Export Engine & File Tree Showcase */}
       <section
         id="how-it-works"
-        className="border-y border-white/[0.07] bg-zinc-950/60 py-20"
+        className="border-y border-white/[0.07] bg-[#08090E] py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-widest text-cyan-400 uppercase">
-              Zero-Friction Workflow
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-              From idea to production Next.js repo in 2 minutes.
-            </h2>
-          </div>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-bold tracking-[0.2em] text-cyan-400 uppercase">
+                Clean Code Output
+              </p>
+              <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Unzip, install, and ship to production in 60 seconds.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                Every download generates a clean, self-contained Next.js 16 + Tailwind CSS v4
+                repository with zero proprietary dependencies and all your custom content neatly
+                typed in <code className="text-zinc-200">data/siteData.ts</code>.
+              </p>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              {
-                step: "01",
-                icon: Layers,
-                title: "Select Business & Design",
-                desc: "Browse 10 industries with 3 distinct design languages each—from dark Bento SaaS to Michelin editorial dining and Swiss brutalist agencies.",
-              },
-              {
-                step: "02",
-                icon: Zap,
-                title: "Enter Your Business Data Live",
-                desc: "Edit brand name, accent color, hero copy, menu/services, pricing tiers, testimonials, and contact details while watching the preview update in real time.",
-              },
-              {
-                step: "03",
-                icon: Code2,
-                title: "Download Standalone Next.js ZIP",
-                desc: "Export a clean Next.js 16 + TypeScript + Tailwind CSS v4 project with all your data in data/siteData.ts. Unzip, run npm install && npm run dev, and deploy anywhere.",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="rounded-2xl border border-white/10 bg-[#0A0B10] p-6"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-violet-400">
-                      <Icon className="h-5 w-5" />
+              <div className="mt-8 space-y-4">
+                {[
+                  {
+                    icon: Layers,
+                    title: "1. Pick an Industry & Aesthetic",
+                    desc: "Choose from 10 business types with 3 distinct modern visual directions each.",
+                  },
+                  {
+                    icon: Zap,
+                    title: "2. Enter Your Business Data Live",
+                    desc: "Edit brand name, colors, hero, menu/services, pricing, and SEO with live responsive preview.",
+                  },
+                  {
+                    icon: Code2,
+                    title: "3. Download & Deploy Anywhere",
+                    desc: "Export a clean Next.js ZIP and deploy free on Vercel, Netlify, or your own server.",
+                  },
+                ].map((step) => {
+                  const Icon = step.icon;
+                  return (
+                    <div
+                      key={step.title}
+                      className="flex items-start gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4"
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-violet-400">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-bold text-white">{step.title}</h3>
+                        <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">{step.desc}</p>
+                      </div>
                     </div>
-                    <span className="font-mono text-xs text-zinc-600">{item.step}</span>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Interactive Exported Project Tree */}
+            <div className="lg:col-span-6">
+              <div className="glass-panel overflow-hidden rounded-2xl shadow-2xl">
+                <div className="flex items-center justify-between border-b border-white/10 bg-black/40 px-4 py-3 text-xs">
+                  <div className="flex items-center gap-2 font-mono text-zinc-300">
+                    <FolderOpen className="h-4 w-4 text-violet-400" />
+                    your-business-nextjs.zip
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.desc}</p>
+                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                    Next.js 16 · Tailwind v4
+                  </span>
                 </div>
-              );
-            })}
+
+                <div className="space-y-1.5 p-5 font-mono text-xs text-zinc-300">
+                  {[
+                    { path: "app/layout.tsx", note: "Google Fonts + your custom SEO metadata" },
+                    { path: "app/page.tsx", note: "Renders your chosen template with siteData" },
+                    { path: "app/globals.css", note: "Tailwind CSS v4 base setup" },
+                    { path: "components/Template.tsx", note: "Clean, standalone React component" },
+                    { path: "data/siteData.ts", note: "All your customized business content" },
+                    { path: "package.json", note: "Next.js 16, React 19, Lucide Icons" },
+                    { path: "LICENSE", note: "Permissive MIT License" },
+                    { path: "README.md", note: "Quickstart & deploy guide" },
+                  ].map((f) => (
+                    <div
+                      key={f.path}
+                      className="flex items-center justify-between gap-4 rounded-lg px-2.5 py-1.5 transition hover:bg-white/[0.04]"
+                    >
+                      <span className="flex items-center gap-2 text-zinc-200">
+                        <FileCode2 className="h-3.5 w-3.5 text-cyan-400" />
+                        {f.path}
+                      </span>
+                      <span className="hidden truncate text-[11px] text-zinc-500 sm:inline">
+                        {f.note}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between border-t border-white/10 bg-black/50 px-5 py-3.5">
+                  <div className="flex items-center gap-2 font-mono text-xs text-emerald-300">
+                    <Terminal className="h-3.5 w-3.5" />
+                    npm install &amp;&amp; npm run dev
+                  </div>
+                  <button
+                    onClick={handleCopyCmd}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:bg-white/10"
+                  >
+                    {copiedCmd ? (
+                      <>
+                        <Check className="h-3 w-3 text-emerald-400" /> Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" /> Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Open Source MIT License Banner */}
+      {/* Open Source MIT License Section */}
       <section id="open-source" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-950/40 via-zinc-950 to-cyan-950/30 p-8 sm:p-12">
+        <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-br from-violet-950/45 via-[#0B0C14] to-cyan-950/35 p-8 sm:p-12">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
                 MIT Licensed · Open Source Forever
               </span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 className="font-display mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                 Built for everyone. Free to use, modify, and ship commercially.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
                 Every template and exported Next.js project is released under the permissive MIT
-                License. No watermarks, no subscriptions, no paywalls, and no attribution required.
+                License. No watermarks, no accounts, no paywalls, and no attribution required.
               </p>
             </div>
 
@@ -586,13 +1093,13 @@ export default function GalleryClient() {
                 "100% Free Commercial Use",
                 "Clean TypeScript & Tailwind v4",
                 "Zero Lock-In or Telemetry",
-                "Deploy to Vercel / Netlify / Self-Host",
+                "Deploy to Vercel / Netlify / VPS",
                 "Modify & Resell Client Sites",
                 "Single-File Data Config",
               ].map((perk) => (
                 <div
                   key={perk}
-                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-black/30 px-3.5 py-3 text-xs font-medium text-zinc-200"
+                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-black/35 px-3.5 py-3 text-xs font-medium text-zinc-200"
                 >
                   <Check className="h-4 w-4 shrink-0 text-emerald-400" />
                   {perk}
