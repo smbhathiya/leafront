@@ -7,7 +7,7 @@
   "author": "Bhathiya Lakshan (https://bhathiya.dev)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/smbhathiya/landing-page-2025.git"
+    "url": "git+https://github.com/smbhathiya/business-landing-page.git"
   },
   "scripts": {
     "dev": "next dev --turbopack",

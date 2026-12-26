@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Leafront: Free business website templates",
     short_name: "Leafront",
     description:
-      "Pick a business website template, make it yours, and download it as a Next.js project.",
+      "Free multi-page business website templates. Preview the full site and download it as a Next.js project.",
     start_url: "/",
     scope: "/",
     display: "standalone",
