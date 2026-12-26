@@ -57,6 +57,8 @@ export interface BusinessData {
   tagline: string;
   logoText: string;
   accentColor: string;
+  /** Color mode, for templates that have both palettes. Defaults to "both". */
+  appearance?: "light" | "dark" | "both";
   heroImage: string;
   secondaryImage: string;
 

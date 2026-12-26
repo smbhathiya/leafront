@@ -16,7 +16,7 @@ export async function generateMetadata({
   const template = getTemplateById(templateId);
   if (!template) return {};
   return {
-    title: `${template.name} — Free Next.js Template | LaunchCraft`,
+    title: `${template.name} | Leafront`,
     description: template.description,
     alternates: { canonical: `/studio/${template.id}` },
   };

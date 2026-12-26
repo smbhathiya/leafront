@@ -3,13 +3,43 @@
 import React from "react";
 import { ArrowUpRight, ShoppingBag } from "lucide-react";
 import { BusinessData } from "../../../lib/templates/types";
+import {
+  ContactSection,
+  EmailLink,
+  FaqSection,
+  MobileMenu,
+  ReviewsSection,
+  SiteBase,
+  TemplateTheme,
+  readable,
+  solid,
+} from "../shared";
+
+const links = [
+  { label: "Collection", href: "#collection" },
+  { label: "Craft", href: "#craft" },
+  { label: "Curated Sets", href: "#sets" },
+];
 
 export default function AtelierFlagship({ data }: { data: BusinessData }) {
   const accent = data.accentColor || "#1C1917";
+  const theme: TemplateTheme = {
+    look: "editorial",
+    bg: "#FBFBF9",
+    surface: "#F1EFEA",
+    text: "#1C1917",
+    muted: "#57534E",
+    line: "#D6D3CB",
+    accent,
+    headingFont: "'Playfair Display', serif",
+    headingClass: "text-3xl sm:text-4xl",
+    width: "max-w-6xl",
+  };
+  const accentText = readable(accent, theme.surface);
 
   return (
     <div
-      className="min-h-screen bg-[#FBFBF9] text-[#1C1917]"
+      className="min-h-screen break-words bg-[#FBFBF9] text-[#1C1917]"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Flagship Nav */}
@@ -21,19 +51,24 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
           >
             {data.logoText}
           </span>
-          <nav className="hidden items-center gap-8 text-xs tracking-wider text-stone-500 uppercase md:flex">
-            <a href="#collection" className="hover:text-stone-950">Collection</a>
-            <a href="#craft" className="hover:text-stone-950">Craft</a>
-            <a href="#sets" className="hover:text-stone-950">Curated Sets</a>
+          <nav className="hidden items-center gap-8 text-xs tracking-wider text-stone-600 uppercase md:flex">
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="py-3 hover:text-stone-950">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <a
-            href="#collection"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase"
-            style={{ color: accent }}
-          >
-            <ShoppingBag className="h-4 w-4" />
-            Shop
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#collection"
+              className="hidden shrink-0 whitespace-nowrap md:inline-flex md:min-h-10 md:items-center gap-1.5 text-xs font-semibold tracking-wider uppercase"
+              style={{ color: accentText }}
+            >
+              <ShoppingBag className="h-4 w-4" />
+              Shop
+            </a>
+            <MobileMenu theme={theme} links={links} cta={{ label: data.primaryCta, href: "#contact" }} />
+          </div>
         </div>
       </header>
 
@@ -41,7 +76,7 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
       <section className="mx-auto max-w-6xl px-6 pt-14 pb-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-[11px] tracking-[0.22em] text-stone-500 uppercase">{data.heroBadge}</p>
+            <p className="text-[11px] tracking-[0.22em] text-stone-600 uppercase">{data.heroBadge}</p>
             <h1
               className="mt-4 text-5xl leading-[1.04] font-normal text-stone-950 sm:text-6xl"
               style={{ fontFamily: "'Playfair Display', serif" }}
@@ -52,8 +87,8 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#collection"
-                className="inline-flex items-center gap-2 px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase"
-                style={{ backgroundColor: accent }}
+                className="inline-flex items-center gap-2 px-7 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase"
+                style={solid(accent)}
               >
                 {data.primaryCta}
                 <ArrowUpRight className="h-4 w-4" />
@@ -81,7 +116,7 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
       <section id="collection" className="mx-auto max-w-6xl px-6 py-20">
         <div className="flex items-end justify-between border-b border-stone-200 pb-4">
           <div>
-            <p className="text-[11px] tracking-[0.2em] text-stone-500 uppercase">
+            <p className="text-[11px] tracking-[0.2em] text-stone-600 uppercase">
               {data.offeringsLabel}
             </p>
             <h2
@@ -103,7 +138,7 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
                   className="h-72 w-full object-cover transition duration-700 group-hover:scale-105"
                 />
                 {product.badge && (
-                  <span className="absolute top-3 left-3 bg-white/90 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-stone-900 uppercase">
+                  <span className="absolute top-3 left-3 bg-white/90 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-stone-900 uppercase">
                     {product.badge}
                   </span>
                 )}
@@ -111,11 +146,11 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
               <div className="mt-4 flex items-start justify-between gap-2">
                 <div>
                   <h3 className="text-sm font-semibold text-stone-950">{product.title}</h3>
-                  <p className="text-xs text-stone-500">{product.subtitle}</p>
+                  <p className="text-xs text-stone-600">{product.subtitle}</p>
                 </div>
                 <span className="text-sm font-semibold text-stone-950">{product.price}</span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-stone-600">{product.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-stone-600">{product.description}</p>
             </div>
           ))}
         </div>
@@ -125,7 +160,7 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
       <section id="craft" className="border-y border-stone-200 bg-[#F1EFEA] px-6 py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="text-[11px] tracking-[0.2em] text-stone-500 uppercase">{data.aboutLabel}</p>
+            <p className="text-[11px] tracking-[0.2em] text-stone-600 uppercase">{data.aboutLabel}</p>
             <h2
               className="mt-2 text-4xl text-stone-950"
               style={{ fontFamily: "'Playfair Display', serif" }}
@@ -142,7 +177,7 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
                   >
                     {s.value}
                   </div>
-                  <div className="text-[11px] text-stone-500">{s.label}</div>
+                  <div className="text-[11px] text-stone-600">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -169,11 +204,11 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
           {data.pricingTiers.map((tier) => (
             <div key={tier.id} className="flex flex-col justify-between border border-stone-200 bg-white p-7">
               <div>
-                <h3 className="text-xs font-semibold tracking-widest text-stone-500 uppercase">
+                <h3 className="text-xs font-semibold tracking-widest text-stone-600 uppercase">
                   {tier.name}
                 </h3>
                 <div className="mt-3 text-3xl text-stone-950" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  {tier.price} <span className="text-xs text-stone-500">{tier.period}</span>
+                  {tier.price} <span className="text-xs text-stone-600">{tier.period}</span>
                 </div>
                 <p className="mt-2 text-xs text-stone-600">{tier.description}</p>
                 <ul className="mt-5 space-y-2 border-t border-stone-100 pt-4 text-xs text-stone-700">
@@ -183,9 +218,9 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
                 </ul>
               </div>
               <a
-                href="#footer"
-                className="mt-7 block py-3 text-center text-xs font-semibold tracking-widest text-white uppercase"
-                style={{ backgroundColor: accent }}
+                href="#contact"
+                className="mt-7 block min-h-11 py-3.5 text-center text-xs font-semibold tracking-widest uppercase"
+                style={solid(accent)}
               >
                 {tier.ctaText}
               </a>
@@ -194,18 +229,24 @@ export default function AtelierFlagship({ data }: { data: BusinessData }) {
         </div>
       </section>
 
+      <ReviewsSection data={data} theme={theme} />
+      <FaqSection data={data} theme={theme} />
+      <ContactSection data={data} theme={theme} />
+
       {/* Footer */}
-      <footer id="footer" className="border-t border-stone-200 px-6 py-14">
+      <footer className="border-t border-stone-200 px-6 py-14">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <div className="text-lg tracking-[0.2em] uppercase" style={{ fontFamily: "'Playfair Display', serif" }}>
               {data.logoText}
             </div>
-            <div className="text-xs text-stone-500">{data.address}</div>
+            <div className="text-xs text-stone-600">{data.address}</div>
           </div>
-          <div className="text-xs text-stone-500">{data.email} · {data.hours}</div>
+          <div className="text-xs text-stone-600"><EmailLink email={data.email} /> · {data.hours}</div>
         </div>
       </footer>
+
+      <SiteBase data={data} theme={theme} />
     </div>
   );
 }

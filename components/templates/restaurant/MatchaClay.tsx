@@ -3,13 +3,44 @@
 import React from "react";
 import { ArrowUpRight, Check, Clock, MapPin, Phone } from "lucide-react";
 import { BusinessData } from "../../../lib/templates/types";
+import {
+  EmailLink,
+  FaqSection,
+  MobileMenu,
+  PhoneLink,
+  ReviewsSection,
+  SiteBase,
+  TemplateTheme,
+  readable,
+  solid,
+} from "../shared";
+
+const links = [
+  { label: "Menu", href: "#menu" },
+  { label: "Our Craft", href: "#story" },
+  { label: "Gatherings", href: "#packages" },
+  { label: "Visit Us", href: "#visit" },
+];
 
 export default function MatchaClay({ data }: { data: BusinessData }) {
   const accent = data.accentColor || "#C2593F";
+  const theme: TemplateTheme = {
+    look: "soft",
+    bg: "#F7F3EB",
+    surface: "#EDE5D8",
+    text: "#2B2621",
+    muted: "#5E564D",
+    line: "#D9CFBF",
+    accent,
+    headingFont: "'Fraunces', serif",
+    headingClass: "text-3xl font-semibold sm:text-4xl",
+    width: "max-w-6xl",
+  };
+  const accentText = readable(accent, theme.surface);
 
   return (
     <div
-      className="min-h-screen bg-[#F7F3EB] text-[#2B2621]"
+      className="min-h-screen break-words bg-[#F7F3EB] text-[#2B2621]"
       style={{ fontFamily: "'DM Sans', sans-serif" }}
     >
       {/* Soft Organic Header */}
@@ -22,18 +53,22 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
             {data.businessName}
           </span>
           <nav className="hidden items-center gap-7 text-xs font-medium text-[#2B2621]/70 md:flex">
-            <a href="#menu" className="hover:text-[#2B2621]">Menu</a>
-            <a href="#story" className="hover:text-[#2B2621]">Our Craft</a>
-            <a href="#packages" className="hover:text-[#2B2621]">Gatherings</a>
-            <a href="#visit" className="hover:text-[#2B2621]">Visit Us</a>
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="py-3 hover:text-[#2B2621]">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <a
-            href="#visit"
-            className="rounded-full px-5 py-2 text-xs font-semibold text-white transition hover:opacity-90"
-            style={{ backgroundColor: accent }}
-          >
-            {data.primaryCta}
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#visit"
+              className="hidden shrink-0 whitespace-nowrap md:inline-flex md:min-h-10 md:items-center rounded-full px-5 py-2 text-xs font-semibold transition hover:opacity-90"
+              style={solid(accent)}
+            >
+              {data.primaryCta}
+            </a>
+            <MobileMenu theme={theme} links={links} cta={{ label: data.primaryCta, href: "#visit" }} />
+          </div>
         </div>
       </header>
 
@@ -42,7 +77,7 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
         <div className="lg:col-span-6">
           <span
             className="inline-block rounded-full px-3.5 py-1 text-xs font-medium"
-            style={{ backgroundColor: `${accent}18`, color: accent }}
+            style={{ backgroundColor: `${accent}18`, color: accentText }}
           >
             {data.heroBadge}
           </span>
@@ -58,15 +93,15 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#menu"
-              className="inline-flex items-center gap-1.5 rounded-full px-6 py-3 text-xs font-semibold text-white"
-              style={{ backgroundColor: accent }}
+              className="inline-flex items-center gap-1.5 rounded-full px-6 min-h-11 py-3 text-xs font-semibold"
+              style={solid(accent)}
             >
               {data.primaryCta}
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
               href="#story"
-              className="inline-flex items-center rounded-full border border-[#2B2621]/20 px-6 py-3 text-xs font-semibold text-[#2B2621] hover:bg-[#2B2621]/5"
+              className="inline-flex items-center rounded-full border border-[#2B2621]/20 px-6 min-h-11 py-3 text-xs font-semibold text-[#2B2621] hover:bg-[#2B2621]/5"
             >
               {data.secondaryCta}
             </a>
@@ -89,7 +124,7 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: accent }}>
+              <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: accentText }}>
                 {data.offeringsLabel}
               </p>
               <h2
@@ -126,7 +161,7 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5C5349]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#5C5349]">
                     {item.description}
                   </p>
                 </div>
@@ -162,7 +197,7 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
                 <div key={idx} className="rounded-2xl bg-[#EDE5D8]/70 p-4">
                   <div
                     className="text-2xl font-semibold"
-                    style={{ fontFamily: "'Fraunces', serif", color: accent }}
+                    style={{ fontFamily: "'Fraunces', serif", color: accentText }}
                   >
                     {s.value}
                   </div>
@@ -208,10 +243,10 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
                   </h3>
                   <div className="mt-3 flex items-baseline gap-1">
                     <span className="text-3xl font-bold">{tier.price}</span>
-                    <span className="text-xs opacity-70">{tier.period}</span>
+                    <span className="text-xs opacity-85">{tier.period}</span>
                   </div>
-                  <p className="mt-2 text-xs opacity-80">{tier.description}</p>
-                  <ul className="mt-5 space-y-2 text-xs">
+                  <p className="mt-2 text-xs opacity-90">{tier.description}</p>
+                  <ul className="mt-5 space-y-2 text-sm">
                     {tier.features.map((f, i) => (
                       <li key={i} className="flex items-center gap-2">
                         <Check className="h-3.5 w-3.5 shrink-0" />
@@ -222,8 +257,8 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
                 </div>
                 <a
                   href="#visit"
-                  className="mt-7 block rounded-full py-2.5 text-center text-xs font-semibold text-white"
-                  style={{ backgroundColor: accent }}
+                  className="mt-7 block rounded-full min-h-11 py-3.5 text-center text-xs font-semibold"
+                  style={solid(accent)}
                 >
                   {tier.ctaText}
                 </a>
@@ -232,6 +267,9 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
           </div>
         </div>
       </section>
+
+      <ReviewsSection data={data} theme={theme} />
+      <FaqSection data={data} theme={theme} />
 
       {/* Footer */}
       <footer id="visit" className="mx-auto max-w-6xl px-6 py-16">
@@ -245,16 +283,18 @@ export default function MatchaClay({ data }: { data: BusinessData }) {
             </h2>
             <p className="mt-2 text-sm text-[#5C5349]">{data.ctaSubheadline}</p>
           </div>
-          <div className="space-y-2 text-xs text-[#4A423A]">
+          <div className="space-y-2 text-sm text-[#4A423A]">
             <div className="flex items-center gap-2"><MapPin className="h-4 w-4" style={{ color: accent }} /> {data.address}</div>
-            <div className="flex items-center gap-2"><Phone className="h-4 w-4" style={{ color: accent }} /> {data.phone}</div>
+            <div className="flex items-center gap-2"><Phone className="h-4 w-4" style={{ color: accent }} /> <PhoneLink phone={data.phone} /></div>
             <div className="flex items-center gap-2"><Clock className="h-4 w-4" style={{ color: accent }} /> {data.hours}</div>
           </div>
         </div>
         <div className="mt-10 border-t border-[#2B2621]/10 pt-6 text-xs text-[#5C5349]">
-          © {new Date().getFullYear()} {data.businessName} · {data.email}
+          © {new Date().getFullYear()} {data.businessName} · <EmailLink email={data.email} />
         </div>
       </footer>
+
+      <SiteBase data={data} theme={theme} />
     </div>
   );
 }

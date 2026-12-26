@@ -14,7 +14,9 @@ import {
   Globe,
   Laptop,
   LayoutGrid,
+  ExternalLink,
   Maximize2,
+  MessageSquareQuote,
   Minimize2,
   Palette,
   PanelLeftClose,
@@ -29,14 +31,16 @@ import { TEMPLATES, getTemplateById, getTemplatesByCategory } from "../../lib/te
 import { CATEGORY_DEFAULTS } from "../../lib/templates/defaults";
 import { BUSINESS_CATEGORIES, getCategoryById } from "../../lib/templates/categories";
 import { BusinessCategoryId, BusinessData } from "../../lib/templates/types";
+import { saveDraft } from "../preview/draft";
 import PreviewFrame from "./PreviewFrame";
+import ReviewsPanel from "./ReviewsPanel";
 import { useStudioData } from "./StudioDraftProvider";
 
-type EditorTab = "brand" | "about" | "offerings" | "pricing" | "contact";
+type EditorTab = "brand" | "about" | "offerings" | "pricing" | "reviews" | "contact";
 type ViewportMode = "desktop" | "tablet" | "mobile";
 
 const INPUT_CLASS =
-  "w-full rounded-xl border border-white/10 bg-[#0A0B11] px-3 py-2 text-xs text-white placeholder-zinc-600 outline-none transition focus:border-violet-500/70 focus:ring-2 focus:ring-violet-500/20";
+  "w-full rounded-xl border border-white/10 bg-[#0A0B11] px-3 py-2 text-base text-white placeholder-zinc-500 sm:text-[13px] outline-none transition focus:border-green-500/70 focus:ring-2 focus:ring-green-500/20";
 
 export default function StudioClient({ templateId }: { templateId: string }) {
   const router = useRouter();
@@ -133,6 +137,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
     { id: "about", label: "Story", icon: FileText },
     { id: "offerings", label: "Items", icon: LayoutGrid },
     { id: "pricing", label: "Pricing", icon: CreditCard },
+    { id: "reviews", label: "Reviews", icon: MessageSquareQuote },
     { id: "contact", label: "Contact", icon: Globe },
   ];
 
@@ -170,7 +175,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
           <select
             value={template.category}
             onChange={(e) => handleCategorySwitch(e.target.value as BusinessCategoryId)}
-            className="rounded-xl border border-white/10 bg-[#10121A] px-3 py-1.5 text-xs font-semibold text-zinc-200 outline-none transition focus:border-violet-500"
+            className="rounded-xl border border-white/10 bg-[#10121A] px-3 py-1.5 text-xs font-semibold text-zinc-200 outline-none transition focus:border-green-500"
             aria-label="Business Type"
           >
             {BUSINESS_CATEGORIES.map((c) => (
@@ -221,6 +226,8 @@ export default function StudioClient({ templateId }: { templateId: string }) {
                 <button
                   key={vp.id}
                   onClick={() => setViewport(vp.id)}
+                  aria-label={vp.label}
+                  aria-pressed={viewport === vp.id}
                   title={vp.label}
                   className={`rounded-lg p-1.5 transition ${
                     viewport === vp.id
@@ -233,6 +240,18 @@ export default function StudioClient({ templateId }: { templateId: string }) {
               );
             })}
           </div>
+
+          <a
+            href={`/preview/${template.id}?draft`}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => saveDraft(template.id, data)}
+            title="Open your site full page in a new tab"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Preview</span>
+          </a>
 
           <button
             onClick={() => setFullscreen((v) => !v)}
@@ -253,6 +272,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
 
           <button
             onClick={handleReset}
+            aria-label="Reset to defaults"
             title="Reset to defaults"
             className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white"
           >
@@ -262,10 +282,10 @@ export default function StudioClient({ templateId }: { templateId: string }) {
           <button
             onClick={handleDownloadZip}
             disabled={isExporting}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-400 px-4 py-2 text-xs font-bold text-zinc-950 shadow-lg shadow-violet-500/25 transition hover:brightness-110 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-60"
           >
             <Download className="h-3.5 w-3.5 stroke-[2.5]" />
-            {isExporting ? "Building ZIP..." : "Download Next.js (.zip)"}
+            {isExporting ? "Preparing..." : "Download"}
           </button>
         </div>
       </header>
@@ -293,7 +313,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
             </div>
 
             {/* Icon Tabs */}
-            <div className="grid grid-cols-5 gap-1 border-b border-white/[0.08] bg-[#06070B] p-1.5 text-[10px]">
+            <div className="grid grid-cols-6 gap-1 border-b border-white/[0.08] bg-[#06070B] p-1.5 text-[10px]">
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const active = activeTab === tab.id;
@@ -304,7 +324,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
                     className={`flex flex-col items-center gap-1 rounded-xl py-2 font-semibold transition ${
                       active
                         ? "bg-white/10 text-white shadow-inner"
-                        : "text-zinc-500 hover:bg-white/[0.03] hover:text-zinc-300"
+                        : "text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-300"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -354,6 +374,23 @@ export default function StudioClient({ templateId }: { templateId: string }) {
                       />
                     </label>
 
+                    {template.isDark && (
+                      <label className="block space-y-1 pt-1">
+                        <span className="text-[11px] text-zinc-400">Color mode</span>
+                        <select
+                          value={data.appearance ?? "both"}
+                          onChange={(e) =>
+                            updateField("appearance", e.target.value as BusinessData["appearance"])
+                          }
+                          className={INPUT_CLASS}
+                        >
+                          <option value="both">Light and dark, visitors can switch</option>
+                          <option value="light">Light only</option>
+                          <option value="dark">Dark only</option>
+                        </select>
+                      </label>
+                    )}
+
                     <div className="space-y-1.5 pt-1">
                       <span className="text-[11px] text-zinc-400">Accent Color</span>
                       <div className="flex items-center gap-2">
@@ -369,19 +406,20 @@ export default function StudioClient({ templateId }: { templateId: string }) {
                           className="w-24 rounded-xl border border-white/10 bg-[#0A0B11] px-2.5 py-1.5 font-mono text-[11px] text-white outline-none"
                         />
                         <div className="flex flex-wrap gap-1.5">
-                          {[
+                          {[...new Set([
                             template.defaultAccent,
                             "#8B5CF6",
                             "#10B981",
                             "#F59E0B",
                             "#F43F5E",
                             "#3B82F6",
-                          ].map((hex, i) => (
+                          ])].map((hex) => (
                             <button
-                              key={`${hex}-${i}`}
+                              key={hex}
+                              aria-label={`Use accent color ${hex}`}
                               type="button"
                               onClick={() => updateField("accentColor", hex)}
-                              className={`h-5 w-5 rounded-full border transition hover:scale-110 ${
+                              className={`h-7 w-7 rounded-full border transition hover:scale-110 ${
                                 data.accentColor.toLowerCase() === hex.toLowerCase()
                                   ? "border-white ring-2 ring-white/30"
                                   : "border-white/25"
@@ -450,6 +488,14 @@ export default function StudioClient({ templateId }: { templateId: string }) {
                         className={INPUT_CLASS}
                       />
                     </label>
+                    <label className="block space-y-1">
+                      <span className="text-[11px] text-zinc-400">Second Photo URL</span>
+                      <input
+                        value={data.secondaryImage}
+                        onChange={(e) => updateField("secondaryImage", e.target.value)}
+                        className={INPUT_CLASS}
+                      />
+                    </label>
                   </div>
                 </>
               )}
@@ -490,7 +536,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
 
                   <div className="space-y-2.5 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
                     <h3 className="text-[11px] font-bold tracking-wider text-zinc-300 uppercase">
-                      Key Metrics (4)
+                      Key Metrics
                     </h3>
                     {data.stats.map((stat, idx) => (
                       <div key={idx} className="grid grid-cols-2 gap-2">
@@ -545,7 +591,7 @@ export default function StudioClient({ templateId }: { templateId: string }) {
                         updateField("offerings", next);
                         setOpenItemIdx(next.length - 1);
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg bg-violet-500/20 px-2.5 py-1 text-[11px] font-semibold text-violet-300 transition hover:bg-violet-500/30"
+                      className="inline-flex items-center gap-1 rounded-lg bg-green-500/20 px-2.5 py-1 text-[11px] font-semibold text-green-300 transition hover:bg-green-500/30"
                     >
                       <Plus className="h-3 w-3" /> Add Item
                     </button>
@@ -717,16 +763,29 @@ export default function StudioClient({ templateId }: { templateId: string }) {
                           const next = [...data.pricingTiers];
                           next[idx] = {
                             ...next[idx],
-                            features: e.target.value.split("\n").filter(Boolean),
+                            features: e.target.value.split("\n"),
                           };
                           updateField("pricingTiers", next);
                         }}
+                        onBlur={() =>
+                          updateField(
+                            "pricingTiers",
+                            data.pricingTiers.map((t) => ({
+                              ...t,
+                              features: t.features.filter((f) => f.trim()),
+                            }))
+                          )
+                        }
                         placeholder="One feature per line"
                         className={INPUT_CLASS}
                       />
                     </div>
                   ))}
                 </div>
+              )}
+
+              {activeTab === "reviews" && (
+                <ReviewsPanel data={data} update={updateField} inputClass={INPUT_CLASS} />
               )}
 
               {activeTab === "contact" && (
@@ -775,6 +834,34 @@ export default function StudioClient({ templateId }: { templateId: string }) {
                         className={INPUT_CLASS}
                       />
                     </label>
+                  </div>
+
+                  <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+                    <h3 className="text-[11px] font-bold tracking-wider text-zinc-300 uppercase">
+                      Social Links
+                    </h3>
+                    {(
+                      [
+                        ["website", "Website"],
+                        ["instagram", "Instagram"],
+                        ["linkedin", "LinkedIn"],
+                        ["twitter", "X"],
+                        ["github", "GitHub"],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <label key={key} className="block space-y-1">
+                        <span className="text-[11px] text-zinc-400">{label}</span>
+                        <input
+                          type="url"
+                          placeholder="Leave empty to hide"
+                          value={data.socials[key] ?? ""}
+                          onChange={(e) =>
+                            updateField("socials", { ...data.socials, [key]: e.target.value })
+                          }
+                          className={INPUT_CLASS}
+                        />
+                      </label>
+                    ))}
                   </div>
 
                   <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">

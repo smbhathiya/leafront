@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   outputFileTracingIncludes: {
-    "/api/export": ["./components/templates/**/*", "./lib/templates/types.ts"],
+    "/api/export": ["./components/templates/**/*", "./lib/templates/types.ts", "./LICENSE"],
   },
 };
 

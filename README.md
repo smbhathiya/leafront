@@ -1,56 +1,92 @@
-# LaunchCraft — Open-Source Business Website Templates & Next.js Generator
+<p align="center">
+  <img src="./app/icon.svg" alt="" width="72" height="72">
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](./LICENSE)
+<h1 align="center">Leafront</h1>
 
-**LaunchCraft** is a 100% free, MIT-licensed open-source platform where anyone can browse **30 unique, modern business website templates across 10 industries**, customize their business data live in the browser, and download a complete, standalone **Next.js 16 + TypeScript + Tailwind CSS v4** project as a `.zip` file.
+<p align="center">
+  Free business website templates. Pick a design, make it yours in the browser, and download the finished site.
+</p>
 
----
+<p align="center">
+  <a href="#templates">Templates</a> ·
+  <a href="#run-it-locally">Run it locally</a> ·
+  <a href="#add-a-template">Add a template</a>
+</p>
 
-## Features
+| | |
+| --- | --- |
+| ![Noir Tasting Room](./public/templates/restaurant-noir-tasting.webp) | ![Serene Clinical](./public/templates/healthcare-serene-clinical.webp) |
+| ![Swiss Brutalist](./public/templates/agency-swiss-brutalist.webp) | ![Obsidian Kinetic](./public/templates/saas-obsidian-kinetic.webp) |
 
-- **10 Business Categories, 30 Unique Templates** — 3 distinct modern design directions per industry (zero cookie-cutter clones).
-- **Live Split-Screen Studio (`/studio/[templateId]`)** — Edit brand name, tagline, accent colors, hero copy, offerings/menu/listings, pricing tiers, contact details, and SEO metadata with instant Desktop / Tablet / Mobile live previews.
-- **1-Click Next.js `.zip` Export (`/api/export`)** — Generates a clean, self-contained Next.js project with all customized data in `data/siteData.ts`, exact Google Fonts in `app/layout.tsx`, MIT `LICENSE`, and `README.md`.
-- **100% Free & MIT Licensed** — Use personally, commercially, for agencies, or client projects with zero restrictions.
+## What it does
 
----
+- **Preview:** open any template as a full website before you choose it.
+- **Customize:** change the name, colors, text, photos, services, prices, reviews, FAQs, contact details and SEO, and see the page update on desktop, tablet and phone sizes.
+- **Light and dark:** every template has a light mode. Templates designed dark have both, with a switch for visitors that you can turn off.
+- **Download:** get a complete Next.js project as a ZIP. All your content is in one file, `data/siteData.ts`.
 
-## 10 Included Business Categories (30 Templates)
+## Templates
 
-1. **AI & SaaS Startups**: *Obsidian Kinetic*, *Ivory Editorial*, *Terminal Grid*
-2. **Restaurants & Cafes**: *Noir Tasting Room*, *Matcha & Clay*, *Neon Izakaya*
-3. **Creative & Digital Agencies**: *Swiss Brutalist*, *Velvet Motion*, *Gallery Minimal*
-4. **Real Estate & Architecture**: *Marble & Bronze*, *Architectural Monograph*, *Skyline Estates*
-5. **Health, Medical & MedSpa**: *Serene Clinical*, *Lumière MedSpa*, *Precision Dental*
-6. **Fitness, Gym & Wellness**: *Kinetic Iron*, *Solstice Studio*, *Cryo Recovery Lab*
-7. **E-Commerce & D2C Brands**: *Atelier Flagship*, *Hardware Launch*, *Botanical Apothecary*
-8. **Law, Finance & Consulting**: *Sovereign Advisory*, *Ledger Precision*, *Monolith Legal*
-9. **Education & Coaching**: *Cohort Academy*, *Executive Mentor*, *Maker Workshop*
-10. **Hospitality, Travel & Events**: *Sanctuary Resort*, *Horizon Summit*, *Nomad Expeditions*
+| Business | Designs |
+| --- | --- |
+| AI & SaaS Startups | Obsidian Kinetic, Ivory Editorial, Terminal Grid |
+| Restaurants & Cafes | Noir Tasting Room, Matcha & Clay, Neon Izakaya |
+| Creative & Digital Agencies | Swiss Brutalist, Velvet Motion, Gallery Minimal |
+| Real Estate & Architecture | Marble & Bronze, Architectural Monograph, Skyline Estates |
+| Health, Medical & MedSpa | Serene Clinical, Lumière MedSpa, Precision Dental |
+| Fitness, Gym & Wellness | Kinetic Iron, Solstice Studio, Cryo Recovery Lab |
+| E-Commerce & D2C Brands | Atelier Flagship, Hardware Launch, Botanical Apothecary |
+| Law, Finance & Consulting | Sovereign Advisory, Ledger Precision, Monolith Legal |
+| Education & Coaching | Cohort Academy, Executive Mentor, Maker Workshop |
+| Hospitality, Travel & Events | Sanctuary Resort, Horizon Summit, Nomad Expeditions |
 
----
+## Run it locally
 
-## Getting Started
+You need Node.js 20.9 or newer and [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to browse templates and launch the live Studio.
+Then open [http://localhost:3000](http://localhost:3000).
 
----
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Build for production |
+| `pnpm start` | Run the production build |
+| `pnpm lint` | Check the code |
+| `pnpm capture` | Retake the gallery screenshots (needs Chrome or Edge and the site running) |
 
-## Contributing New Templates (MIT)
+Built with Next.js, React, TypeScript and Tailwind CSS.
 
-1. Create a self-contained React component under `components/templates/<category>/<TemplateName>.tsx` accepting `{ data: BusinessData }`.
-2. Register its metadata in `lib/templates/registry.ts`.
-3. Map its dynamic import in `components/templates/TemplateRenderer.tsx`.
+## Project structure
 
-That's it — the gallery, live Studio editor, and Next.js `.zip` exporter automatically support your new template!
+```text
+app/                    Pages: gallery, Studio, previews and the export API
+components/gallery/     Home page
+components/studio/      Editor and live preview
+components/templates/   The templates, plus the sections they share (shared.tsx)
+lib/templates/          Template list, business types and sample content
+lib/exporter/           Builds the downloadable ZIP
+public/templates/       Gallery screenshots
+```
 
----
+## Add a template
+
+1. Create `components/templates/<business>/<TemplateName>.tsx`. It receives `{ data: BusinessData }`. Use `components/templates/shared.tsx` for the story, reviews, FAQ, contact, mobile menu and light/dark mode. Only these two component files go into the download, so don't import any others.
+2. Add its details to `lib/templates/registry.ts`.
+3. Add it to the list in `components/templates/TemplateRenderer.tsx`.
+4. With the site running, take its screenshot: `pnpm capture <template-id>`.
+
+It then appears in the gallery, the Studio and the export.
 
 ## License
 
-Released under the [MIT License](./LICENSE). Completely free for everyone to use, modify, and distribute.
+Leafront is free to use, change and sell under the [MIT License](./LICENSE). You don't need to credit Leafront on websites you make with it, and your own text, photos and branding stay yours.
+
+The sample photos load from [Unsplash](https://unsplash.com/license) and have their own license. The sample businesses, reviews and figures are made up, so replace them before you publish a site.
+
+Developed by [bhathiya.dev](https://bhathiya.dev).

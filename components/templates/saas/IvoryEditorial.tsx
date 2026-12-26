@@ -3,19 +3,47 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Check, Mail, MapPin, Phone } from "lucide-react";
 import { BusinessData } from "../../../lib/templates/types";
+import {
+  EmailLink,
+  FaqSection,
+  MobileMenu,
+  PhoneLink,
+  SiteBase,
+  TemplateTheme,
+  solid,
+} from "../shared";
+
+const links = [
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Philosophy", href: "#story" },
+  { label: "Plans", href: "#pricing" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function IvoryEditorial({ data }: { data: BusinessData }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const accent = data.accentColor || "#18181B";
+  const theme: TemplateTheme = {
+    look: "editorial",
+    bg: "#F9F8F4",
+    surface: "#EFECE4",
+    text: "#18181B",
+    muted: "#52525B",
+    line: "#D5D2C8",
+    accent,
+    headingFont: "'Instrument Serif', serif",
+    headingClass: "text-4xl sm:text-5xl",
+    width: "max-w-6xl",
+  };
   const activeOffering = data.offerings[selectedIdx] || data.offerings[0];
 
   return (
     <div
-      className="min-h-screen bg-[#F9F8F4] text-[#18181B]"
+      className="min-h-screen break-words bg-[#F9F8F4] text-[#18181B]"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Editorial Header */}
-      <header className="border-b border-zinc-900/10 bg-[#F9F8F4]/90 backdrop-blur-md">
+      <header className="relative z-40 border-b border-zinc-900/10 bg-[#F9F8F4]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <span
             className="text-2xl tracking-tight"
@@ -24,18 +52,22 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
             {data.businessName}
           </span>
           <nav className="hidden items-center gap-8 text-xs font-medium text-zinc-600 md:flex">
-            <a href="#capabilities" className="hover:text-zinc-950">Capabilities</a>
-            <a href="#story" className="hover:text-zinc-950">Philosophy</a>
-            <a href="#pricing" className="hover:text-zinc-950">Plans</a>
-            <a href="#contact" className="hover:text-zinc-950">Contact</a>
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="py-3 hover:text-zinc-950">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <a
-            href="#pricing"
-            className="rounded-full px-5 py-2 text-xs font-medium text-white transition hover:opacity-85"
-            style={{ backgroundColor: accent }}
-          >
-            {data.primaryCta}
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#pricing"
+              className="hidden shrink-0 whitespace-nowrap md:inline-flex md:min-h-10 md:items-center rounded-full px-5 py-2 text-xs font-medium transition hover:opacity-85"
+              style={solid(accent)}
+            >
+              {data.primaryCta}
+            </a>
+            <MobileMenu theme={theme} links={links} cta={{ label: data.primaryCta, href: "#contact" }} />
+          </div>
         </div>
       </header>
 
@@ -43,7 +75,7 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
       <section className="mx-auto max-w-6xl px-6 pt-16 pb-20">
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
+            <p className="text-xs font-medium tracking-widest text-zinc-600 uppercase">
               {data.heroBadge}
             </p>
             <h1
@@ -58,15 +90,15 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="#pricing"
-                className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
-                style={{ backgroundColor: accent }}
+                className="inline-flex items-center gap-1.5 rounded-full px-5 min-h-11 py-2.5 text-xs font-semibold"
+                style={solid(accent)}
               >
                 {data.primaryCta}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
               <a
                 href="#capabilities"
-                className="inline-flex items-center rounded-full border border-zinc-900/20 px-5 py-2.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-900/5"
+                className="inline-flex items-center rounded-full border border-zinc-900/20 px-5 min-h-11 py-2.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-900/5"
               >
                 {data.secondaryCta}
               </a>
@@ -100,7 +132,7 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
       {/* Interactive Tabbed Capability Inspector */}
       <section id="capabilities" className="border-t border-zinc-900/10 bg-white px-6 py-20">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-semibold tracking-widest text-zinc-500 uppercase">
+          <p className="text-xs font-semibold tracking-widest text-zinc-600 uppercase">
             {data.offeringsLabel}
           </p>
           <h2
@@ -126,9 +158,9 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-base font-semibold text-zinc-950">{item.title}</span>
-                      <span className="text-[11px] text-zinc-500">{item.meta || item.badge}</span>
+                      <span className="text-[11px] text-zinc-600">{item.meta || item.badge}</span>
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
+                    <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
                       {item.description}
                     </p>
                   </button>
@@ -144,7 +176,7 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
                   className="h-64 w-full rounded-2xl object-cover"
                 />
                 <div className="mt-6">
-                  <span className="text-xs font-semibold uppercase text-zinc-500">
+                  <span className="text-xs font-semibold uppercase text-zinc-600">
                     {activeOffering.subtitle || activeOffering.badge}
                   </span>
                   <h3
@@ -167,7 +199,7 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
       <section id="story" className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold tracking-widest text-zinc-500 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-zinc-600 uppercase">
               {data.aboutLabel}
             </p>
             <h2
@@ -192,7 +224,7 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
                 </p>
                 <div className="mt-6 border-t border-zinc-900/10 pt-4 text-xs">
                   <div className="font-semibold text-zinc-950">{t.author}</div>
-                  <div className="text-zinc-500">
+                  <div className="text-zinc-600">
                     {t.role}{t.company ? `, ${t.company}` : ""}
                   </div>
                 </div>
@@ -207,7 +239,7 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-zinc-500 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-zinc-600 uppercase">
                 {data.pricingLabel}
               </p>
               <h2
@@ -253,7 +285,7 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
 
                 <a
                   href="#contact"
-                  className={`mt-8 block w-full rounded-full py-3 text-center text-xs font-semibold transition ${
+                  className={`mt-8 block w-full rounded-full min-h-11 py-3.5 text-center text-xs font-semibold transition ${
                     tier.highlighted
                       ? "bg-[#F9F8F4] text-zinc-950 hover:bg-white"
                       : "bg-zinc-950 text-white hover:bg-zinc-800"
@@ -266,6 +298,8 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
           </div>
         </div>
       </section>
+
+      <FaqSection data={data} theme={theme} />
 
       {/* Footer */}
       <footer id="contact" className="border-t border-zinc-900/10 bg-[#F9F8F4] px-6 py-16">
@@ -280,19 +314,21 @@ export default function IvoryEditorial({ data }: { data: BusinessData }) {
               </h2>
               <p className="mt-2 max-w-lg text-sm text-zinc-600">{data.ctaSubheadline}</p>
             </div>
-            <div className="space-y-1.5 text-xs text-zinc-700">
-              <div className="flex items-center gap-2"><Mail className="h-3.5 w-3.5" /> {data.email}</div>
-              <div className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" /> {data.phone}</div>
+            <div className="space-y-1.5 text-sm text-zinc-700">
+              <div className="flex items-center gap-2"><Mail className="h-3.5 w-3.5" /> <EmailLink email={data.email} /></div>
+              <div className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" /> <PhoneLink phone={data.phone} /></div>
               <div className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {data.address}</div>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-zinc-900/10 pt-6 text-xs text-zinc-500 sm:flex-row">
+          <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-zinc-900/10 pt-6 text-xs text-zinc-600 sm:flex-row">
             <span>© {new Date().getFullYear()} {data.businessName}</span>
             <span>{data.hours}</span>
           </div>
         </div>
       </footer>
+
+      <SiteBase data={data} theme={theme} />
     </div>
   );
 }

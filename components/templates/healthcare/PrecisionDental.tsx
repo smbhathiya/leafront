@@ -3,13 +3,43 @@
 import React from "react";
 import { ArrowRight, Check, Sparkles, Phone, MapPin } from "lucide-react";
 import { BusinessData } from "../../../lib/templates/types";
+import {
+  FaqSection,
+  MobileMenu,
+  PhoneLink,
+  ReviewsSection,
+  SiteBase,
+  StorySection,
+  TemplateTheme,
+  readable,
+  solid,
+} from "../shared";
+
+const links = [
+  { label: "Treatments", href: "#services" },
+  { label: "Technology", href: "#why" },
+  { label: "Pricing", href: "#plans" },
+];
 
 export default function PrecisionDental({ data }: { data: BusinessData }) {
   const accent = data.accentColor || "#0284C7";
+  const theme: TemplateTheme = {
+    look: "soft",
+    bg: "#FFFFFF",
+    surface: "#F0F9FF",
+    text: "#0F172A",
+    muted: "#475569",
+    line: "#CBD5E1",
+    accent,
+    headingFont: "'Outfit', sans-serif",
+    headingClass: "text-3xl font-bold sm:text-4xl",
+    width: "max-w-6xl",
+  };
+  const accentText = readable(accent, theme.surface);
 
   return (
     <div
-      className="min-h-screen bg-white text-slate-900"
+      className="min-h-screen break-words bg-white text-slate-900"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Crisp Geometric Header */}
@@ -22,17 +52,22 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
             {data.businessName}
           </span>
           <nav className="hidden items-center gap-7 text-xs font-medium text-slate-600 md:flex">
-            <a href="#services" className="hover:text-slate-950">Treatments</a>
-            <a href="#why" className="hover:text-slate-950">Technology</a>
-            <a href="#plans" className="hover:text-slate-950">Pricing</a>
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="py-3 hover:text-slate-950">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <a
-            href="#book"
-            className="rounded-xl px-4 py-2 text-xs font-semibold text-white"
-            style={{ backgroundColor: accent }}
-          >
-            {data.primaryCta}
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#book"
+              className="hidden shrink-0 whitespace-nowrap md:inline-flex md:min-h-10 md:items-center rounded-xl px-4 py-2 text-xs font-semibold"
+              style={solid(accent)}
+            >
+              {data.primaryCta}
+            </a>
+            <MobileMenu theme={theme} links={links} cta={{ label: data.primaryCta, href: "#book" }} />
+          </div>
         </div>
       </header>
 
@@ -56,8 +91,8 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#book"
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-xs font-semibold text-white shadow-lg"
-                style={{ backgroundColor: accent }}
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-xs font-semibold shadow-lg"
+                style={solid(accent)}
               >
                 {data.primaryCta}
                 <ArrowRight className="h-4 w-4" />
@@ -83,7 +118,7 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
 
       {/* Services Grid */}
       <section id="services" className="mx-auto max-w-6xl px-6 py-20">
-        <p className="text-xs font-bold tracking-widest uppercase" style={{ color: accent }}>
+        <p className="text-xs font-bold tracking-widest uppercase" style={{ color: accentText }}>
           {data.offeringsLabel}
         </p>
         <h2
@@ -101,8 +136,8 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
             >
               <div>
                 <span
-                  className="inline-block rounded-md px-2.5 py-0.5 text-[10px] font-bold uppercase"
-                  style={{ backgroundColor: `${accent}18`, color: accent }}
+                  className="inline-block rounded-md px-2.5 py-0.5 text-[11px] font-bold uppercase"
+                  style={{ backgroundColor: `${accent}18`, color: accentText }}
                 >
                   {item.badge || "Care"}
                 </span>
@@ -112,7 +147,7 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
                 >
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
               </div>
               <div className="mt-5 border-t border-slate-100 pt-3 text-xs font-bold text-slate-900">
                 {item.price || item.meta}
@@ -121,6 +156,8 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
           ))}
         </div>
       </section>
+
+      <StorySection data={data} theme={theme} id="why" image />
 
       {/* Plans */}
       <section id="plans" className="bg-slate-950 px-6 py-20 text-white">
@@ -147,7 +184,7 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
                     {tier.price} <span className="text-xs font-normal text-slate-400">{tier.period}</span>
                   </div>
                   <p className="mt-2 text-xs text-slate-400">{tier.description}</p>
-                  <ul className="mt-5 space-y-2 text-xs text-slate-300">
+                  <ul className="mt-5 space-y-2 text-sm text-slate-300">
                     {tier.features.map((f, i) => (
                       <li key={i} className="flex items-center gap-2">
                         <Check className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} />
@@ -158,8 +195,8 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
                 </div>
                 <a
                   href="#book"
-                  className="mt-7 block rounded-xl py-2.5 text-center text-xs font-semibold text-white"
-                  style={{ backgroundColor: tier.highlighted ? accent : "rgba(255,255,255,0.1)" }}
+                  className="mt-7 block rounded-xl min-h-11 py-3.5 text-center text-xs font-semibold"
+                  style={tier.highlighted ? solid(accent) : { backgroundColor: "rgba(255,255,255,0.1)", color: "#FFFFFF" }}
                 >
                   {tier.ctaText}
                 </a>
@@ -169,6 +206,9 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
         </div>
       </section>
 
+      <ReviewsSection data={data} theme={theme} />
+      <FaqSection data={data} theme={theme} />
+
       {/* Footer */}
       <footer id="book" className="mx-auto max-w-6xl px-6 py-14">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
@@ -176,12 +216,14 @@ export default function PrecisionDental({ data }: { data: BusinessData }) {
             <h2 className="text-2xl font-bold text-slate-950">{data.ctaHeadline}</h2>
             <p className="mt-1 text-xs text-slate-600">{data.ctaSubheadline}</p>
           </div>
-          <div className="space-y-1 text-xs text-slate-600 sm:text-right">
-            <div className="flex items-center gap-1.5 sm:justify-end"><Phone className="h-3.5 w-3.5" style={{ color: accent }} /> {data.phone}</div>
+          <div className="space-y-1 text-sm text-slate-600 sm:text-right">
+            <div className="flex items-center gap-1.5 sm:justify-end"><Phone className="h-3.5 w-3.5" style={{ color: accent }} /> <PhoneLink phone={data.phone} /></div>
             <div className="flex items-center gap-1.5 sm:justify-end"><MapPin className="h-3.5 w-3.5" style={{ color: accent }} /> {data.address}</div>
           </div>
         </div>
       </footer>
+
+      <SiteBase data={data} theme={theme} show={["email", "hours"]} />
     </div>
   );
 }

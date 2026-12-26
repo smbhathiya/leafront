@@ -558,7 +558,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     logoText: "VERIDIAN",
     accentColor: "#0F766E",
     heroImage: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80",
-    secondaryImage: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=900&q=80",
     heroBadge: "Board-Certified Specialists · Same-Week Appointments",
     heroHeadline: "Thoughtful medicine designed around your whole life.",
     heroSubheadline: "Combining advanced diagnostics, calm hospitality-grade clinics, and unhurried 60-minute physician visits to keep you thriving.",

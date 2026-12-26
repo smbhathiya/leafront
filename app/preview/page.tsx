@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PreviewClient from "../../components/studio/PreviewClient";
 
 export const metadata: Metadata = {
-  title: "Template Preview — LaunchCraft",
+  title: "Template Preview — Leafront",
   robots: { index: false, follow: false },
 };
 

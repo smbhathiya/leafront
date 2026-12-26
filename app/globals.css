@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050609;
+  --background: #0B0C10;
   --foreground: #f4f4f5;
 }
 
@@ -28,36 +28,21 @@ body {
   font-family: "Plus Jakarta Sans", "Inter", sans-serif;
 }
 
-/* Crisp studio architectural grid */
-.studio-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
 /* Subtle dot canvas for Studio preview stage */
 .studio-dot-bg {
   background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
-/* Luxury frosted glass surfaces */
-.glass-panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-.glass-panel-hover {
-  transition: border-color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
-.glass-panel-hover:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 40px -15px rgba(139, 92, 246, 0.22);
-  transform: translateY(-2px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Hide scrollbars cleanly where horizontal scrolling is used */

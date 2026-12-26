@@ -2,15 +2,15 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "LaunchCraft — Business Website Templates",
-    short_name: "LaunchCraft",
+    name: "Leafront: Free business website templates",
+    short_name: "Leafront",
     description:
-      "Browse 30 business website templates, customize them live, and download a complete Next.js project.",
+      "Pick a business website template, make it yours, and download it as a Next.js project.",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#050609",
-    theme_color: "#050609",
+    background_color: "#0B0C10",
+    theme_color: "#0B0C10",
     lang: "en",
     categories: ["business", "productivity", "developer"],
     icons: [

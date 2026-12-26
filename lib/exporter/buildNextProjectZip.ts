@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { SimpleZip } from "./simpleZip";
+import { GITHUB_URL } from "../site";
 import { BusinessData, TemplateMeta } from "../templates/types";
 
 function slugify(value: string): string {
@@ -20,7 +21,8 @@ function rewriteComponentImports(source: string): string {
     .replace(
       /from\s+["']@\/lib\/templates\/types["']/g,
       'from "../data/types"'
-    );
+    )
+    .replace(/from\s+["']\.\.\/shared["']/g, 'from "./shared"');
 }
 
 export async function buildNextProjectZip(
@@ -54,6 +56,10 @@ export async function buildNextProjectZip(
   );
   const rawComponent = fs.readFileSync(componentAbsPath, "utf8");
   const rawTypes = fs.readFileSync(typesAbsPath, "utf8");
+  const rawShared = fs.readFileSync(
+    path.join(/*turbopackIgnore: true*/ process.cwd(), "components", "templates", "shared.tsx"),
+    "utf8"
+  );
   const cleanComponent = rewriteComponentImports(rawComponent);
 
   // package.json
@@ -256,32 +262,13 @@ export const siteData: BusinessData = ${JSON.stringify(data, null, 2)};
 
   // components/Template.tsx
   add("components/Template.tsx", cleanComponent);
+  add("components/shared.tsx", rewriteComponentImports(rawShared));
 
-  // LICENSE (MIT)
+  // The license covers the template code, so it names Leafront's author, not
+  // the business the site is for.
   add(
     "LICENSE",
-    `MIT License
-
-Copyright (c) ${new Date().getFullYear()} ${data.businessName} (Template generated via LaunchCraft — MIT Open Source)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-`
+    fs.readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "LICENSE"), "utf8")
   );
 
   // README.md
@@ -289,7 +276,7 @@ SOFTWARE.
     "README.md",
     `# ${data.businessName}
 
-Generated with **LaunchCraft** (MIT Open-Source Business Website Templates) using the **${template.name}** template.
+Made with [Leafront](${GITHUB_URL}) using the **${template.name}** template.
 
 ## Quick Start
 
@@ -306,6 +293,7 @@ All business copy, services/offerings, pricing tiers, testimonials, FAQs, contac
 
 - **Business Content**: \`data/siteData.ts\`
 - **Page Design & Layout**: \`components/Template.tsx\`
+- **Story, Reviews, FAQ, Contact & Light/Dark Mode**: \`components/shared.tsx\`
 - **SEO & Fonts**: \`app/layout.tsx\`
 
 ## Deploy
@@ -314,7 +302,9 @@ Deploy for free on [Vercel](https://vercel.com) by pushing this repository to Gi
 
 ## License
 
-MIT License — 100% free for personal and commercial use.
+The template code comes from [Leafront](${GITHUB_URL}) and is free to use, change and sell under the MIT License. Keep the \`LICENSE\` file if you share the code. You don't need to credit Leafront on your website.
+
+Your own text, photos, logo and branding stay yours and are not covered by that license.
 `
   );
 

@@ -3,13 +3,44 @@
 import React from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { BusinessData } from "../../../lib/templates/types";
+import {
+  ContactSection,
+  EmailLink,
+  FaqSection,
+  MobileMenu,
+  ReviewsSection,
+  SiteBase,
+  StorySection,
+  TemplateTheme,
+  readable,
+  solid,
+} from "../shared";
+
+const links = [
+  { label: "Modules", href: "#modules" },
+  { label: "Results", href: "#results" },
+  { label: "Enroll", href: "#enroll" },
+];
 
 export default function MakerWorkshop({ data }: { data: BusinessData }) {
   const accent = data.accentColor || "#2563EB";
+  const theme: TemplateTheme = {
+    look: "bold",
+    bg: "#FFFFFF",
+    surface: "#F8FAFC",
+    text: "#0F172A",
+    muted: "#475569",
+    line: "#0F172A",
+    accent,
+    headingFont: "'Space Grotesk', sans-serif",
+    headingClass: "text-3xl font-bold sm:text-4xl",
+    width: "max-w-6xl",
+  };
+  const accentText = readable(accent, theme.surface);
 
   return (
     <div
-      className="min-h-screen bg-white text-slate-950"
+      className="min-h-screen break-words bg-white text-slate-950"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Neo-Swiss Crisp Header */}
@@ -22,17 +53,22 @@ export default function MakerWorkshop({ data }: { data: BusinessData }) {
             {data.logoText}
           </span>
           <nav className="hidden items-center gap-7 text-xs font-semibold text-slate-600 md:flex">
-            <a href="#modules" className="hover:text-slate-950">Modules</a>
-            <a href="#results" className="hover:text-slate-950">Results</a>
-            <a href="#enroll" className="hover:text-slate-950">Enroll</a>
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="py-3 hover:text-slate-950">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <a
-            href="#enroll"
-            className="rounded-lg px-4 py-2 text-xs font-bold text-white"
-            style={{ backgroundColor: accent }}
-          >
-            {data.primaryCta}
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#enroll"
+              className="hidden shrink-0 whitespace-nowrap md:inline-flex md:min-h-10 md:items-center rounded-lg px-4 py-2 text-xs font-bold"
+              style={solid(accent)}
+            >
+              {data.primaryCta}
+            </a>
+            <MobileMenu theme={theme} links={links} cta={{ label: data.primaryCta, href: "#contact" }} />
+          </div>
         </div>
       </header>
 
@@ -54,8 +90,8 @@ export default function MakerWorkshop({ data }: { data: BusinessData }) {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#enroll"
-            className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-xs font-bold text-white"
-            style={{ backgroundColor: accent }}
+            className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-xs font-bold"
+            style={solid(accent)}
           >
             {data.primaryCta}
             <ArrowRight className="h-4 w-4" />
@@ -73,7 +109,7 @@ export default function MakerWorkshop({ data }: { data: BusinessData }) {
             <div key={idx} className="rounded-2xl bg-slate-100 p-5">
               <div
                 className="text-3xl font-bold"
-                style={{ fontFamily: "'Space Grotesk', sans-serif", color: accent }}
+                style={{ fontFamily: "'Space Grotesk', sans-serif", color: accentText }}
               >
                 {s.value}
               </div>
@@ -97,8 +133,8 @@ export default function MakerWorkshop({ data }: { data: BusinessData }) {
               <div key={item.id} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="flex items-center justify-between text-xs">
                   <span
-                    className="rounded-md px-2.5 py-0.5 font-bold text-white"
-                    style={{ backgroundColor: accent }}
+                    className="rounded-md px-2.5 py-0.5 font-bold"
+                    style={solid(accent)}
                   >
                     {item.badge}
                   </span>
@@ -110,12 +146,14 @@ export default function MakerWorkshop({ data }: { data: BusinessData }) {
                 >
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      <StorySection data={data} theme={theme} id="about" image />
 
       {/* Enrollment */}
       <section id="enroll" className="mx-auto max-w-6xl px-6 py-20">
@@ -140,7 +178,7 @@ export default function MakerWorkshop({ data }: { data: BusinessData }) {
                   {tier.price} <span className="text-xs font-normal text-slate-500">{tier.period}</span>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">{tier.description}</p>
-                <ul className="mt-5 space-y-2 text-xs text-slate-700">
+                <ul className="mt-5 space-y-2 text-sm text-slate-700">
                   {tier.features.map((f, i) => (
                     <li key={i} className="flex items-center gap-2">
                       <Check className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} />
@@ -150,9 +188,9 @@ export default function MakerWorkshop({ data }: { data: BusinessData }) {
                 </ul>
               </div>
               <a
-                href="#footer"
-                className="mt-7 block rounded-xl py-3 text-center text-xs font-bold text-white"
-                style={{ backgroundColor: tier.highlighted ? accent : "#0F172A" }}
+                href="#contact"
+                className="mt-7 block rounded-xl min-h-11 py-3.5 text-center text-xs font-bold"
+                style={tier.highlighted ? solid(accent) : { backgroundColor: "#0F172A", color: "#FFFFFF" }}
               >
                 {tier.ctaText}
               </a>
@@ -161,13 +199,19 @@ export default function MakerWorkshop({ data }: { data: BusinessData }) {
         </div>
       </section>
 
+      <ReviewsSection data={data} theme={theme} />
+      <FaqSection data={data} theme={theme} />
+      <ContactSection data={data} theme={theme} />
+
       {/* Footer */}
-      <footer id="footer" className="border-t border-slate-200 px-6 py-12 text-xs text-slate-500">
+      <footer className="border-t border-slate-200 px-6 py-12 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 sm:flex-row">
           <span className="font-bold text-slate-900">{data.businessName}</span>
-          <span>{data.email} · {data.address}</span>
+          <span><EmailLink email={data.email} /> · {data.address}</span>
         </div>
       </footer>
+
+      <SiteBase data={data} theme={theme} />
     </div>
   );
 }

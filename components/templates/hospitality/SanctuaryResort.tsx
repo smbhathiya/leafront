@@ -3,13 +3,44 @@
 import React from "react";
 import { ArrowUpRight, Check, MapPin, Phone } from "lucide-react";
 import { BusinessData } from "../../../lib/templates/types";
+import {
+  EmailLink,
+  FaqSection,
+  MobileMenu,
+  PhoneLink,
+  ReviewsSection,
+  SiteBase,
+  StorySection,
+  TemplateTheme,
+  readable,
+  solid,
+} from "../shared";
+
+const links = [
+  { label: "Suites", href: "#suites" },
+  { label: "Sanctuary", href: "#sanctuary" },
+  { label: "Packages", href: "#stays" },
+];
 
 export default function SanctuaryResort({ data }: { data: BusinessData }) {
   const accent = data.accentColor || "#9C6644";
+  const theme: TemplateTheme = {
+    look: "editorial",
+    bg: "#F8F5F0",
+    surface: "#EDE6DC",
+    text: "#2B211A",
+    muted: "#5F4F44",
+    line: "#D6CABB",
+    accent,
+    headingFont: "'Cormorant Garamond', serif",
+    headingClass: "text-4xl font-medium sm:text-5xl",
+    width: "max-w-6xl",
+  };
+  const accentText = readable(accent, theme.surface);
 
   return (
     <div
-      className="min-h-screen bg-[#F8F5F0] text-[#2B211A]"
+      className="min-h-screen break-words bg-[#F8F5F0] text-[#2B211A]"
       style={{ fontFamily: "'DM Sans', sans-serif" }}
     >
       {/* Boutique Header */}
@@ -22,17 +53,22 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
             {data.logoText}
           </span>
           <nav className="hidden items-center gap-8 text-xs tracking-wider text-[#5F4F44] uppercase md:flex">
-            <a href="#suites" className="hover:text-[#2B211A]">Suites</a>
-            <a href="#sanctuary" className="hover:text-[#2B211A]">Sanctuary</a>
-            <a href="#stays" className="hover:text-[#2B211A]">Packages</a>
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="py-3 hover:text-[#2B211A]">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <a
-            href="#stays"
-            className="rounded-full px-5 py-2 text-xs font-semibold text-white"
-            style={{ backgroundColor: accent }}
-          >
-            {data.primaryCta}
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#stays"
+              className="hidden shrink-0 whitespace-nowrap md:inline-flex md:min-h-10 md:items-center rounded-full px-5 py-2 text-xs font-semibold"
+              style={solid(accent)}
+            >
+              {data.primaryCta}
+            </a>
+            <MobileMenu theme={theme} links={links} cta={{ label: data.primaryCta, href: "#footer" }} />
+          </div>
         </div>
       </header>
 
@@ -59,15 +95,15 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#stays"
-                className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs font-semibold text-white"
-                style={{ backgroundColor: accent }}
+                className="inline-flex items-center gap-2 rounded-full px-7 min-h-11 py-3 text-xs font-semibold"
+                style={solid(accent)}
               >
                 {data.primaryCta}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
                 href="#suites"
-                className="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-xs font-semibold text-white backdrop-blur-sm hover:bg-white/10"
+                className="inline-flex items-center rounded-full border border-white/40 px-7 min-h-11 py-3 text-xs font-semibold text-white backdrop-blur-sm hover:bg-white/10"
               >
                 {data.secondaryCta}
               </a>
@@ -78,7 +114,7 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
 
       {/* Suites & Experiences */}
       <section id="suites" className="mx-auto max-w-6xl px-6 py-16">
-        <p className="text-xs font-semibold tracking-[0.2em] uppercase" style={{ color: accent }}>
+        <p className="text-xs font-semibold tracking-[0.2em] uppercase" style={{ color: accentText }}>
           {data.offeringsLabel}
         </p>
         <h2
@@ -102,7 +138,7 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="text-[11px] font-semibold uppercase" style={{ color: accent }}>
+                    <div className="text-[11px] font-semibold uppercase" style={{ color: accentText }}>
                       {suite.subtitle}
                     </div>
                     <h3
@@ -114,12 +150,12 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
                   </div>
                   <div
                     className="text-xl font-semibold"
-                    style={{ fontFamily: "'Cormorant Garamond', serif", color: accent }}
+                    style={{ fontFamily: "'Cormorant Garamond', serif", color: accentText }}
                   >
                     {suite.price}
                   </div>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#5F4F44]">{suite.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#5F4F44]">{suite.description}</p>
                 {suite.meta && (
                   <div className="mt-4 border-t border-[#2B211A]/10 pt-3 text-[11px] text-[#7D6B5D]">
                     {suite.meta}
@@ -130,6 +166,8 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
           ))}
         </div>
       </section>
+
+      <StorySection data={data} theme={theme} id="sanctuary" />
 
       {/* Seasonal Stays */}
       <section id="stays" className="bg-[#EDE6DC]/80 px-6 py-20">
@@ -158,7 +196,7 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
                     {tier.price} <span className="text-xs font-normal opacity-70">{tier.period}</span>
                   </div>
                   <p className="mt-2 text-xs opacity-80">{tier.description}</p>
-                  <ul className="mt-5 space-y-2 text-xs">
+                  <ul className="mt-5 space-y-2 text-sm">
                     {tier.features.map((f, i) => (
                       <li key={i} className="flex items-center gap-2">
                         <Check className="h-3.5 w-3.5 shrink-0" />
@@ -169,8 +207,8 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
                 </div>
                 <a
                   href="#footer"
-                  className="mt-7 block rounded-full py-2.5 text-center text-xs font-semibold text-white"
-                  style={{ backgroundColor: accent }}
+                  className="mt-7 block rounded-full min-h-11 py-3.5 text-center text-xs font-semibold"
+                  style={solid(accent)}
                 >
                   {tier.ctaText}
                 </a>
@@ -179,6 +217,9 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
           </div>
         </div>
       </section>
+
+      <ReviewsSection data={data} theme={theme} />
+      <FaqSection data={data} theme={theme} />
 
       {/* Footer */}
       <footer id="footer" className="mx-auto max-w-6xl px-6 py-14">
@@ -192,12 +233,14 @@ export default function SanctuaryResort({ data }: { data: BusinessData }) {
             </h2>
             <p className="mt-1 text-xs text-[#5F4F44]">{data.ctaSubheadline}</p>
           </div>
-          <div className="space-y-1 text-xs text-[#5F4F44] sm:text-right">
+          <div className="space-y-1 text-sm text-[#5F4F44] sm:text-right">
             <div className="flex items-center gap-1.5 sm:justify-end"><MapPin className="h-3.5 w-3.5" style={{ color: accent }} /> {data.address}</div>
-            <div className="flex items-center gap-1.5 sm:justify-end"><Phone className="h-3.5 w-3.5" style={{ color: accent }} /> {data.phone} · {data.email}</div>
+            <div className="flex items-center gap-1.5 sm:justify-end"><Phone className="h-3.5 w-3.5" style={{ color: accent }} /> <PhoneLink phone={data.phone} /> · <EmailLink email={data.email} /></div>
           </div>
         </div>
       </footer>
+
+      <SiteBase data={data} theme={theme} show={["hours"]} />
     </div>
   );
 }

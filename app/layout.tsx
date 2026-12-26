@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SITE_URL } from "../lib/site";
+import { DEVELOPER_URL, SITE_URL } from "../lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "LaunchCraft — Free Open-Source Business Website Templates & Next.js Generator",
+  title: "Leafront | Free business website templates",
   description:
-    "Browse 30 modern, non-generic website templates across 10 business types. Customize your business data live and download a complete, MIT-licensed Next.js project as a ZIP file — 100% free.",
+    "Pick a business website template, fill in your own details in the browser, and download the finished site as a Next.js project. Free to use.",
   keywords: [
-    "open source website templates",
-    "next.js business templates",
-    "free landing page generator",
-    "MIT license nextjs templates",
-    "tailwind css business templates",
-    "download nextjs project zip",
-  ].join(", "),
-  authors: [{ name: "LaunchCraft Open Source" }],
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    "free business website templates",
+    "next.js website templates",
+    "tailwind css templates",
+    "small business website",
+  ],
+  authors: [{ name: "Bhathiya", url: DEVELOPER_URL }],
+  applicationName: "Leafront",
+  openGraph: {
+    type: "website",
+    siteName: "Leafront",
+    title: "Leafront | Free business website templates",
+    description: "Pick a template, make it yours in the browser, and download the finished site.",
+    url: SITE_URL,
   },
 };
 
@@ -36,7 +39,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#06070A] text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-white">
+      <body className="bg-[#0B0C10] text-zinc-100 antialiased selection:bg-green-500/40 selection:text-white">
         {children}
       </body>
     </html>

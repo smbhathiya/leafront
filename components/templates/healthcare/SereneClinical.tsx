@@ -3,13 +3,44 @@
 import React from "react";
 import { ArrowRight, Check, HeartPulse, ShieldCheck, Clock, MapPin, Phone } from "lucide-react";
 import { BusinessData } from "../../../lib/templates/types";
+import {
+  FaqSection,
+  MobileMenu,
+  PhoneLink,
+  ReviewsSection,
+  SiteBase,
+  StorySection,
+  TemplateTheme,
+  readable,
+  solid,
+} from "../shared";
+
+const links = [
+  { label: "Specialties", href: "#treatments" },
+  { label: "Our Care", href: "#approach" },
+  { label: "Memberships", href: "#plans" },
+  { label: "Visit", href: "#book" },
+];
 
 export default function SereneClinical({ data }: { data: BusinessData }) {
   const accent = data.accentColor || "#0F766E";
+  const theme: TemplateTheme = {
+    look: "soft",
+    bg: "#F6FAF9",
+    surface: "#E6F2F0",
+    text: "#132A28",
+    muted: "#41605C",
+    line: "#C5DAD6",
+    accent,
+    headingFont: "'Plus Jakarta Sans', sans-serif",
+    headingClass: "text-3xl font-bold sm:text-4xl",
+    width: "max-w-6xl",
+  };
+  const accentText = readable(accent, theme.surface);
 
   return (
     <div
-      className="min-h-screen bg-[#F6FAF9] text-[#132A28]"
+      className="min-h-screen break-words bg-[#F6FAF9] text-[#132A28]"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Header */}
@@ -17,8 +48,8 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2">
             <div
-              className="flex h-8 w-8 items-center justify-center rounded-xl text-white"
-              style={{ backgroundColor: accent }}
+              className="flex h-8 w-8 items-center justify-center rounded-xl"
+              style={solid(accent)}
             >
               <HeartPulse className="h-4 w-4" />
             </div>
@@ -30,18 +61,22 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
             </span>
           </div>
           <nav className="hidden items-center gap-7 text-xs font-medium text-teal-950/70 md:flex">
-            <a href="#treatments" className="hover:text-teal-950">Specialties</a>
-            <a href="#approach" className="hover:text-teal-950">Our Care</a>
-            <a href="#plans" className="hover:text-teal-950">Memberships</a>
-            <a href="#book" className="hover:text-teal-950">Visit</a>
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="py-3 hover:text-teal-950">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <a
-            href="#book"
-            className="rounded-full px-5 py-2 text-xs font-semibold text-white transition hover:opacity-90"
-            style={{ backgroundColor: accent }}
-          >
-            {data.primaryCta}
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#book"
+              className="hidden shrink-0 whitespace-nowrap md:inline-flex md:min-h-10 md:items-center rounded-full px-5 py-2 text-xs font-semibold transition hover:opacity-90"
+              style={solid(accent)}
+            >
+              {data.primaryCta}
+            </a>
+            <MobileMenu theme={theme} links={links} cta={{ label: data.primaryCta, href: "#book" }} />
+          </div>
         </div>
       </header>
 
@@ -50,7 +85,7 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
         <div className="lg:col-span-6">
           <div
             className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium"
-            style={{ backgroundColor: `${accent}14`, color: accent }}
+            style={{ backgroundColor: `${accent}14`, color: accentText }}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             {data.heroBadge}
@@ -67,8 +102,8 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#book"
-              className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs font-semibold text-white shadow-lg shadow-teal-900/15"
-              style={{ backgroundColor: accent }}
+              className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs font-semibold shadow-lg shadow-teal-900/15"
+              style={solid(accent)}
             >
               {data.primaryCta}
               <ArrowRight className="h-4 w-4" />
@@ -100,7 +135,7 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
             <div key={idx} className="text-center">
               <div
                 className="text-2xl font-bold sm:text-3xl"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", color: accent }}
+                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", color: accentText }}
               >
                 {s.value}
               </div>
@@ -112,7 +147,7 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
 
       {/* Treatments */}
       <section id="treatments" className="mx-auto max-w-6xl px-6 py-16">
-        <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: accent }}>
+        <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: accentText }}>
           {data.offeringsLabel}
         </p>
         <h2
@@ -136,7 +171,7 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold" style={{ color: accent }}>
+                    <span className="font-semibold" style={{ color: accentText }}>
                       {item.subtitle || item.badge}
                     </span>
                     <span className="font-bold text-[#0D2220]">{item.price}</span>
@@ -147,10 +182,10 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#4C6B67]">{item.description}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4C6B67]">{item.description}</p>
                 </div>
                 {item.meta && (
-                  <div className="mt-3 text-[11px] font-medium text-teal-800/70">{item.meta}</div>
+                  <div className="mt-3 text-[11px] font-medium text-teal-800">{item.meta}</div>
                 )}
               </div>
             </div>
@@ -158,11 +193,13 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
         </div>
       </section>
 
+      <StorySection data={data} theme={theme} id="approach" />
+
       {/* Care Plans */}
       <section id="plans" className="bg-[#E6F2F0]/70 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: accent }}>
+            <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: accentText }}>
               {data.pricingLabel}
             </p>
             <h2
@@ -179,19 +216,19 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
                 key={tier.id}
                 className={`flex flex-col justify-between rounded-3xl border p-7 ${
                   tier.highlighted
-                    ? "border-transparent text-white shadow-xl"
+                    ? "border-transparent shadow-xl"
                     : "border-teal-900/10 bg-white text-[#0D2220]"
                 }`}
-                style={tier.highlighted ? { backgroundColor: accent } : undefined}
+                style={tier.highlighted ? solid(accent) : undefined}
               >
                 <div>
                   <h3 className="text-lg font-bold">{tier.name}</h3>
                   <div className="mt-3 flex items-baseline gap-1">
                     <span className="text-4xl font-bold">{tier.price}</span>
-                    <span className="text-xs opacity-75">{tier.period}</span>
+                    <span className="text-xs opacity-95">{tier.period}</span>
                   </div>
-                  <p className="mt-2 text-xs opacity-80">{tier.description}</p>
-                  <ul className="mt-6 space-y-2.5 text-xs">
+                  <p className="mt-2 text-xs opacity-95">{tier.description}</p>
+                  <ul className="mt-6 space-y-2.5 text-sm">
                     {tier.features.map((f, i) => (
                       <li key={i} className="flex items-center gap-2">
                         <Check className="h-3.5 w-3.5 shrink-0" />
@@ -202,7 +239,7 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
                 </div>
                 <a
                   href="#book"
-                  className={`mt-7 block rounded-full py-3 text-center text-xs font-semibold ${
+                  className={`mt-7 block rounded-full min-h-11 py-3.5 text-center text-xs font-semibold ${
                     tier.highlighted ? "bg-white text-teal-950" : "bg-teal-950 text-white"
                   }`}
                 >
@@ -213,6 +250,9 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
           </div>
         </div>
       </section>
+
+      <ReviewsSection data={data} theme={theme} />
+      <FaqSection data={data} theme={theme} />
 
       {/* Footer */}
       <footer id="book" className="mx-auto max-w-6xl px-6 py-16">
@@ -226,13 +266,15 @@ export default function SereneClinical({ data }: { data: BusinessData }) {
             </h2>
             <p className="mt-2 max-w-lg text-sm text-[#4C6B67]">{data.ctaSubheadline}</p>
           </div>
-          <div className="space-y-1.5 text-xs text-[#3F5B58]">
+          <div className="space-y-1.5 text-sm text-[#3F5B58]">
             <div className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" style={{ color: accent }} /> {data.address}</div>
-            <div className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" style={{ color: accent }} /> {data.phone}</div>
+            <div className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" style={{ color: accent }} /> <PhoneLink phone={data.phone} /></div>
             <div className="flex items-center gap-2"><Clock className="h-3.5 w-3.5" style={{ color: accent }} /> {data.hours}</div>
           </div>
         </div>
       </footer>
+
+      <SiteBase data={data} theme={theme} show={["email"]} />
     </div>
   );
 }

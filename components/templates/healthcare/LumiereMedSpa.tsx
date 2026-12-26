@@ -3,17 +3,47 @@
 import React from "react";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { BusinessData } from "../../../lib/templates/types";
+import {
+  EmailLink,
+  FaqSection,
+  MobileMenu,
+  PhoneLink,
+  SiteBase,
+  StorySection,
+  TemplateTheme,
+  readable,
+  solid,
+} from "../shared";
+
+const links = [
+  { label: "Treatments", href: "#rituals" },
+  { label: "Ethos", href: "#ethos" },
+  { label: "Club", href: "#memberships" },
+];
 
 export default function LumiereMedSpa({ data }: { data: BusinessData }) {
   const accent = data.accentColor || "#9A6B5C";
+  const theme: TemplateTheme = {
+    look: "editorial",
+    bg: "#FAF6F2",
+    surface: "#F1E8DF",
+    text: "#2E2522",
+    muted: "#655751",
+    line: "#DCCFC4",
+    accent,
+    headingFont: "'Cormorant Garamond', serif",
+    headingClass: "text-4xl font-medium sm:text-5xl",
+    width: "max-w-6xl",
+  };
+  const accentText = readable(accent, theme.surface);
 
   return (
     <div
-      className="min-h-screen bg-[#FAF6F2] text-[#2E2522]"
+      className="min-h-screen break-words bg-[#FAF6F2] text-[#2E2522]"
       style={{ fontFamily: "'DM Sans', sans-serif" }}
     >
       {/* Editorial Header */}
-      <header className="border-b border-[#2E2522]/10 bg-[#FAF6F2]/90 backdrop-blur-md">
+      <header className="relative z-40 border-b border-[#2E2522]/10 bg-[#FAF6F2]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <span
             className="text-2xl tracking-[0.18em] uppercase"
@@ -22,24 +52,29 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
             {data.logoText}
           </span>
           <nav className="hidden items-center gap-8 text-xs tracking-wider text-[#2E2522]/70 uppercase md:flex">
-            <a href="#rituals" className="hover:text-[#2E2522]">Treatments</a>
-            <a href="#ethos" className="hover:text-[#2E2522]">Ethos</a>
-            <a href="#memberships" className="hover:text-[#2E2522]">Club</a>
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="py-3 hover:text-[#2E2522]">
+                {link.label}
+              </a>
+            ))}
           </nav>
-          <a
-            href="#reserve"
-            className="rounded-full px-5 py-2 text-xs font-medium text-white"
-            style={{ backgroundColor: accent }}
-          >
-            {data.primaryCta}
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#reserve"
+              className="hidden shrink-0 whitespace-nowrap md:inline-flex md:min-h-10 md:items-center rounded-full px-5 py-2 text-xs font-medium"
+              style={solid(accent)}
+            >
+              {data.primaryCta}
+            </a>
+            <MobileMenu theme={theme} links={links} cta={{ label: data.primaryCta, href: "#reserve" }} />
+          </div>
         </div>
       </header>
 
       {/* Warm Aesthetic Hero */}
       <section className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs tracking-[0.22em] uppercase" style={{ color: accent }}>
+          <p className="text-xs tracking-[0.22em] uppercase" style={{ color: accentText }}>
             {data.heroBadge}
           </p>
           <h1
@@ -54,15 +89,15 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
           <div className="mt-8 flex justify-center gap-3.5">
             <a
               href="#reserve"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs font-semibold text-white"
-              style={{ backgroundColor: accent }}
+              className="inline-flex items-center gap-2 rounded-full px-7 min-h-11 py-3 text-xs font-semibold"
+              style={solid(accent)}
             >
               {data.primaryCta}
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
               href="#rituals"
-              className="inline-flex items-center rounded-full border border-[#2E2522]/20 px-7 py-3 text-xs font-semibold text-[#2E2522]"
+              className="inline-flex items-center rounded-full border border-[#2E2522]/20 px-7 min-h-11 py-3 text-xs font-semibold text-[#2E2522]"
             >
               {data.secondaryCta}
             </a>
@@ -96,7 +131,7 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
       <section id="rituals" className="bg-white px-6 py-20">
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
-            <p className="text-xs tracking-[0.22em] uppercase" style={{ color: accent }}>
+            <p className="text-xs tracking-[0.22em] uppercase" style={{ color: accentText }}>
               {data.offeringsLabel}
             </p>
             <h2
@@ -114,7 +149,7 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
                 className="flex flex-col justify-between gap-4 py-6 sm:flex-row sm:items-center"
               >
                 <div className="max-w-xl">
-                  <div className="text-[11px] font-medium tracking-widest uppercase" style={{ color: accent }}>
+                  <div className="text-[11px] font-medium tracking-widest uppercase" style={{ color: accentText }}>
                     {item.subtitle || item.badge}
                   </div>
                   <h3
@@ -123,16 +158,16 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#655751]">{item.description}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#655751]">{item.description}</p>
                 </div>
                 <div className="text-right">
                   <div
                     className="text-2xl font-medium"
-                    style={{ fontFamily: "'Cormorant Garamond', serif", color: accent }}
+                    style={{ fontFamily: "'Cormorant Garamond', serif", color: accentText }}
                   >
                     {item.price}
                   </div>
-                  <div className="text-[11px] text-[#8C7B73]">{item.meta}</div>
+                  <div className="text-[11px] text-[#6F6059]">{item.meta}</div>
                 </div>
               </div>
             ))}
@@ -140,10 +175,12 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
         </div>
       </section>
 
+      <StorySection data={data} theme={theme} id="ethos" image />
+
       {/* Memberships */}
       <section id="memberships" className="mx-auto max-w-6xl px-6 py-20">
         <div className="text-center">
-          <p className="text-xs tracking-[0.22em] uppercase" style={{ color: accent }}>
+          <p className="text-xs tracking-[0.22em] uppercase" style={{ color: accentText }}>
             {data.pricingLabel}
           </p>
           <h2
@@ -172,7 +209,7 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
                   {tier.price} <span className="text-xs font-normal opacity-70">{tier.period}</span>
                 </div>
                 <p className="mt-2 text-xs opacity-80">{tier.description}</p>
-                <ul className="mt-6 space-y-2 text-xs">
+                <ul className="mt-6 space-y-2 text-sm">
                   {tier.features.map((f, i) => (
                     <li key={i} className="flex items-center gap-2">
                       <Check className="h-3.5 w-3.5 shrink-0" />
@@ -183,8 +220,8 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
               </div>
               <a
                 href="#reserve"
-                className="mt-7 block rounded-full py-2.5 text-center text-xs font-semibold text-white"
-                style={{ backgroundColor: accent }}
+                className="mt-7 block rounded-full min-h-11 py-3.5 text-center text-xs font-semibold"
+                style={solid(accent)}
               >
                 {tier.ctaText}
               </a>
@@ -192,6 +229,8 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
           ))}
         </div>
       </section>
+
+      <FaqSection data={data} theme={theme} />
 
       {/* Footer */}
       <footer id="reserve" className="border-t border-[#2E2522]/10 bg-[#F1E8DF]/60 px-6 py-14">
@@ -206,11 +245,13 @@ export default function LumiereMedSpa({ data }: { data: BusinessData }) {
             <p className="mt-2 text-xs text-[#655751]">{data.address} · {data.hours}</p>
           </div>
           <div className="text-xs text-[#2E2522] sm:text-right">
-            <div className="font-semibold">{data.email}</div>
-            <div>{data.phone}</div>
+            <div className="font-semibold"><EmailLink email={data.email} /></div>
+            <div><PhoneLink phone={data.phone} /></div>
           </div>
         </div>
       </footer>
+
+      <SiteBase data={data} theme={theme} />
     </div>
   );
 }
