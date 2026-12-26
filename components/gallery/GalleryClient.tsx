@@ -11,6 +11,7 @@ import {
   Download,
   Dumbbell,
   ExternalLink,
+  Files,
   Github,
   GraduationCap,
   HeartPulse,
@@ -22,8 +23,8 @@ import {
 } from "lucide-react";
 import Logo from "../Logo";
 import { DEVELOPER_URL, GITHUB_URL } from "../../lib/site";
+import { downloadTemplate } from "../../lib/downloadTemplate";
 import { BUSINESS_CATEGORIES } from "../../lib/templates/categories";
-import { CATEGORY_DEFAULTS } from "../../lib/templates/defaults";
 import { TEMPLATES, getTemplateById } from "../../lib/templates/registry";
 import { BusinessCategoryId, TemplateMeta } from "../../lib/templates/types";
 
@@ -49,16 +50,16 @@ const SPOTLIGHT_IDS = [
 
 const STEPS = [
   {
-    title: "Choose a design",
-    text: "Open any template as a full website and click around before you decide.",
+    title: "Preview",
+    text: "Open any template as a full website and visit every page before you decide.",
   },
   {
-    title: "Put in your details",
-    text: "Change the name, colors, photos, services, prices and contact info. The page updates as you type.",
+    title: "Download",
+    text: "You get a complete Next.js project with a sitemap and search details for every page.",
   },
   {
-    title: "Download your site",
-    text: "You get a complete Next.js project. Run it, change the code, and host it wherever you like.",
+    title: "Make it yours",
+    text: "Replace the sample text, prices, photos and colors with your own, then host it wherever you like.",
   },
 ];
 
@@ -87,10 +88,12 @@ function Screenshot({
 
 function TemplateCard({
   template,
+  pages,
   downloading,
   onDownload,
 }: {
   template: TemplateMeta;
+  pages: string[];
   downloading: boolean;
   onDownload: () => void;
 }) {
@@ -115,6 +118,10 @@ function TemplateCard({
         <span className="shrink-0 text-sm text-zinc-400">{category?.shortName}</span>
       </div>
       <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{template.description}</p>
+      <p className="mt-3 flex gap-1.5 text-sm text-zinc-300">
+        <Files className="mt-0.5 h-4 w-4 shrink-0" />
+        {pages.join(", ")}
+      </p>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-zinc-300">
         <SunMoon className="h-4 w-4" />
         {template.isDark ? "Light and dark mode" : "Light mode"}
@@ -130,28 +137,27 @@ function TemplateCard({
           Preview
           <ExternalLink className="h-4 w-4" />
         </a>
-        <Link
-          href={`/studio/${template.id}`}
-          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-white px-4 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
-        >
-          Customize
-        </Link>
         <button
           type="button"
           onClick={onDownload}
           disabled={downloading}
           aria-label={`Download ${template.name}`}
-          title="Download as is"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-white transition hover:bg-white/15 disabled:opacity-50"
+          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-60"
         >
-          <Download className={`h-4 w-4 ${downloading ? "animate-pulse" : ""}`} />
+          {downloading ? "Preparing" : "Download"}
+          <Download className="h-4 w-4" />
         </button>
       </div>
     </article>
   );
 }
 
-export default function GalleryClient() {
+export default function GalleryClient({
+  pages,
+}: {
+  /** Names of the pages each type of business gets. */
+  pages: Record<BusinessCategoryId, string[]>;
+}) {
   const [category, setCategory] = useState<BusinessCategoryId | "all">("all");
   const [darkOnly, setDarkOnly] = useState(false);
   const [search, setSearch] = useState("");
@@ -186,26 +192,7 @@ export default function GalleryClient() {
     setDownloadingId(template.id);
     setError(null);
     try {
-      const res = await fetch("/api/export", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          templateId: template.id,
-          data: {
-            ...CATEGORY_DEFAULTS[template.category],
-            accentColor: template.defaultAccent,
-          },
-        }),
-      });
-      if (!res.ok) throw new Error("Export failed");
-      const url = URL.createObjectURL(await res.blob());
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${template.id}-nextjs.zip`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      await downloadTemplate(template.id);
     } catch (err) {
       console.error(err);
       setError(`${template.name} couldn't be downloaded. Check your connection and try again.`);
@@ -262,8 +249,9 @@ export default function GalleryClient() {
               A website for your business, ready to make your own.
             </h1>
             <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-zinc-300">
-              Leafront is a free collection of business website templates. Pick a design, fill in
-              your own details in the browser, and download the finished site as code you keep.
+              Leafront is a free collection of complete business websites, with separate pages for your
+              services, prices, story and contact details. Pick a design, look through the
+              whole site, and download it, ready for search engines.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -387,6 +375,7 @@ export default function GalleryClient() {
                   <TemplateCard
                     key={template.id}
                     template={template}
+                    pages={pages[template.category]}
                     downloading={downloadingId === template.id}
                     onDownload={() => download(template)}
                   />
@@ -415,7 +404,7 @@ export default function GalleryClient() {
                 From template to your own site
               </h2>
               <p className="mt-4 text-base leading-relaxed text-zinc-400">
-                Everything you type is saved in one file,{" "}
+                The words, prices, photos and colors are in one file,{" "}
                 <code className="font-mono text-sm text-zinc-200">data/siteData.ts</code>, so the
                 site stays easy to update later.
               </p>

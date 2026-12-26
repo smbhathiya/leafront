@@ -20,6 +20,10 @@ export interface OfferingItem {
   title: string;
   subtitle?: string;
   description: string;
+  /** Longer text for the offering's own page. */
+  details?: string;
+  /** Short points for the offering's own page. */
+  highlights?: string[];
   price?: string;
   badge?: string;
   meta?: string;
@@ -52,6 +56,9 @@ export interface FaqItem {
 }
 
 export interface BusinessData {
+  /** Decides which pages the site has and what they are called. */
+  businessType: BusinessCategoryId;
+
   // Brand & Visuals
   businessName: string;
   tagline: string;
@@ -73,16 +80,20 @@ export interface BusinessData {
   aboutLabel: string;
   aboutHeadline: string;
   aboutDescription: string;
+  /** Further paragraphs for the about page. */
+  aboutBody?: string[];
   stats: StatItem[];
 
   // Industry Offerings (Services / Menu / Properties / Courses / Products / Rooms)
   offeringsLabel: string;
   offeringsHeadline: string;
+  offeringsIntro?: string;
   offerings: OfferingItem[];
 
   // Pricing / Packages / Memberships
   pricingLabel: string;
   pricingHeadline: string;
+  pricingIntro?: string;
   pricingTiers: PricingTier[];
 
   // Social Proof
@@ -98,6 +109,8 @@ export interface BusinessData {
   hours: string;
   ctaHeadline: string;
   ctaSubheadline: string;
+  /** Button on the pages of single offerings. */
+  ctaLabel?: string;
 
   // Social Links
   socials: {
@@ -111,6 +124,12 @@ export interface BusinessData {
   // SEO
   seoTitle: string;
   seoDescription: string;
+  /** Address of the live site, used for canonical links and the sitemap. */
+  siteUrl?: string;
+  /** Titles and descriptions for pages other than home. Written automatically when empty. */
+  pageSeo?: Partial<
+    Record<"offerings" | "pricing" | "about" | "faq" | "contact" | "home", { title?: string; description?: string }>
+  >;
 }
 
 export interface TemplateFontSpec {

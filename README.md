@@ -5,7 +5,7 @@
 <h1 align="center">Leafront</h1>
 
 <p align="center">
-  Free business website templates. Pick a design, make it yours in the browser, and download the finished site.
+  Free business website templates. Pick a design, look through the full site, and download it to make your own.
 </p>
 
 <p align="center">
@@ -21,10 +21,12 @@
 
 ## What it does
 
-- **Preview:** open any template as a full website before you choose it.
-- **Customize:** change the name, colors, text, photos, services, prices, reviews, FAQs, contact details and SEO, and see the page update on desktop, tablet and phone sizes.
-- **Light and dark:** every template has a light mode. Templates designed dark have both, with a switch for visitors that you can turn off.
-- **Download:** get a complete Next.js project as a ZIP. All your content is in one file, `data/siteData.ts`.
+- **Complete websites:** every template has a home page plus separate pages for services, prices, story, FAQ and contact. Most also give each service, project, property or product a page of its own.
+- **Different layouts:** each template combines its own menu, opening, page layouts and footer, not just its own colors.
+- **Preview:** open any template as a full website and visit every page before you choose it.
+- **Light and dark:** every template has a light mode. Templates designed dark have both, with a switch for visitors that you can turn off in the code.
+- **Ready for search engines:** each page has its own title, description, canonical link, link preview and structured data, and the site has a sitemap and robots file.
+- **Download:** get a complete Next.js project as a ZIP, with a real route for every page. All the text, prices, photos and colors are in one file, `data/siteData.ts`.
 
 ## Templates
 
@@ -65,10 +67,11 @@ Built with Next.js, React, TypeScript and Tailwind CSS.
 ## Project structure
 
 ```text
-app/                    Pages: gallery, Studio, previews and the export API
+app/                    Pages: gallery, previews and the export API
 components/gallery/     Home page
-components/studio/      Editor and live preview
-components/templates/   The templates, plus the sections they share (shared.tsx)
+components/preview/     Shows a template as a full website
+components/templates/   The templates
+components/templates/site/  Menus, openings, page layouts, footers, page list and SEO
 lib/templates/          Template list, business types and sample content
 lib/exporter/           Builds the downloadable ZIP
 public/templates/       Gallery screenshots
@@ -76,12 +79,14 @@ public/templates/       Gallery screenshots
 
 ## Add a template
 
-1. Create `components/templates/<business>/<TemplateName>.tsx`. It receives `{ data: BusinessData }`. Use `components/templates/shared.tsx` for the story, reviews, FAQ, contact, mobile menu and light/dark mode. Only these two component files go into the download, so don't import any others.
+1. Create `components/templates/<business>/<TemplateName>.tsx`. It sets the colors, fonts and logo, picks the menu, footer and inner page layouts from `components/templates/site`, and builds its own home page. Any existing template is a good starting point. Only this file, `shared.tsx` and `site/` go into the download, so don't import anything else.
 2. Add its details to `lib/templates/registry.ts`.
 3. Add it to the list in `components/templates/TemplateRenderer.tsx`.
 4. With the site running, take its screenshot: `pnpm capture <template-id>`.
 
-It then appears in the gallery, the Studio and the export.
+It then appears in the gallery, the previews and the export.
+
+Which pages a business type has, and their addresses, is set in `components/templates/site/pages.ts`.
 
 ## License
 

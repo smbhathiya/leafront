@@ -16,7 +16,7 @@ const LoadingFallback = () => (
 
 const TEMPLATE_COMPONENTS: Record<
   string,
-  React.ComponentType<{ data: BusinessData }>
+  React.ComponentType<{ data: BusinessData; path?: string }>
 > = {
   // 1. SaaS
   "saas-obsidian-kinetic": dynamic(() => import("./saas/ObsidianKinetic"), { loading: LoadingFallback }),
@@ -72,9 +72,12 @@ const TEMPLATE_COMPONENTS: Record<
 export default function TemplateRenderer({
   templateId,
   data,
+  path,
 }: {
   templateId: string;
   data: BusinessData;
+  /** Page to show, e.g. "/menu". Defaults to the home page. */
+  path?: string;
 }) {
   const meta = getTemplateById(templateId);
 
@@ -99,5 +102,5 @@ export default function TemplateRenderer({
     );
   }
 
-  return <Component data={data} />;
+  return <Component data={data} path={path} />;
 }

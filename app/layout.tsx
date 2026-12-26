@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Leafront | Free business website templates",
   description:
-    "Pick a business website template, fill in your own details in the browser, and download the finished site as a Next.js project. Free to use.",
+    "Free business website templates with separate pages for services, prices, story and contact. Preview the full site and download it as a Next.js project.",
   keywords: [
     "free business website templates",
     "next.js website templates",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Leafront",
     title: "Leafront | Free business website templates",
-    description: "Pick a template, make it yours in the browser, and download the finished site.",
+    description: "Complete business websites you can preview in full, download and make your own.",
     url: SITE_URL,
   },
 };

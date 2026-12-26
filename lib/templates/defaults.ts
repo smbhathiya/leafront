@@ -2,6 +2,7 @@ import { BusinessCategoryId, BusinessData } from "./types";
 
 export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   saas: {
+    businessType: "saas",
     businessName: "Veloce AI",
     tagline: "Autonomous workflows for modern engineering teams.",
     logoText: "VELOCE",
@@ -16,6 +17,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "BUILT FOR SCALE",
     aboutHeadline: "Infrastructure that disappears so your team can ship.",
     aboutDescription: "Traditional ML pipelines slow teams down with brittle glue code. Veloce unifies prompt versioning, deterministic guardrails, and live observability in one ultra-fast platform.",
+    aboutBody: [
+      "Veloce started as an internal tool. Our founders were running agents for thousands of customers and kept rebuilding the same routing, testing and logging code for every project.",
+      "Today the platform does that work for you. Connect a model provider, set your limits, and see every request from the first token to the final answer.",
+      "We are a small, senior team. The engineers who build Veloce also answer your support messages.",
+    ],
     stats: [
       { value: "38ms", label: "Median Edge Latency" },
       { value: "99.99%", label: "Global SLA Uptime" },
@@ -24,12 +30,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "PLATFORM CAPABILITIES",
     offeringsHeadline: "Everything required to run production AI.",
+    offeringsIntro: "Use one part or the whole platform. Everything works with the SDKs you already have.",
     offerings: [
       {
         id: "s1",
         title: "Multi-Model Router",
         subtitle: "Zero lock-in",
         description: "Route requests dynamically across 40+ foundation models with automatic failover and cost caps.",
+        details: "Set rules by cost, speed or quality and let the router choose. If a provider slows down or fails, traffic moves to the next one without a code change.",
+        highlights: ["Works with your current SDK", "Automatic failover", "Spending limits per team"],
         badge: "Core",
         meta: "< 5ms overhead",
         image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=900&q=80",
@@ -39,6 +48,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Live Eval Suites",
         subtitle: "Continuous quality",
         description: "Run automated regression benchmarks on every pull request before a single prompt hits production.",
+        details: "Write checks once and run them on every pull request. You see which answers got better, which got worse, and why, before anything reaches customers.",
+        highlights: ["Runs in your existing CI", "Compare prompts and models side by side", "Share results with your team"],
         badge: "New",
         meta: "CI/CD Native",
         image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
@@ -48,6 +59,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Deterministic Guardrails",
         subtitle: "SOC2 & HIPAA ready",
         description: "Enforce PII redaction, schema validation, and policy checks inline without sacrificing throughput.",
+        details: "Rules run on each request and response. Personal data is removed, formats are checked, and anything that breaks a policy is stopped and logged.",
+        highlights: ["Removes personal data", "Checks output against your schema", "Full audit log"],
         badge: "Enterprise",
         meta: "Zero data retention",
         image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
@@ -57,6 +70,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Trace Replay Studio",
         subtitle: "Full observability",
         description: "Inspect token streams, tool calls, and latency flamegraphs down to the individual millisecond.",
+        details: "Open any request and step through it. See what the model was given, which tools it called, how long each part took and what it cost.",
+        highlights: ["Search every request", "Replay with a different model", "Cost per step"],
         badge: "DevTools",
         meta: "30-day retention",
         image: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=900&q=80",
@@ -64,6 +79,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "TRANSPARENT PRICING",
     pricingHeadline: "Start free, scale with predictability.",
+    pricingIntro: "Every plan includes routing, tracing and evaluations. Change or cancel at any time.",
     pricingTiers: [
       {
         id: "p1",
@@ -121,6 +137,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "Is our prompt and customer data used for training?",
         answer: "Never. We enforce strict zero-data-retention agreements and offer full private VPC deployment.",
       },
+      {
+        id: "saas-faq-3",
+        question: "Can we run Veloce in our own cloud?",
+        answer: "Yes. Enterprise plans can run in your own VPC on AWS, Google Cloud or Azure, or on your own servers.",
+      },
+      {
+        id: "saas-faq-4",
+        question: "What happens if a model provider goes down?",
+        answer: "The router sends requests to the next provider on your list. You choose the order and the limits.",
+      },
+      {
+        id: "saas-faq-5",
+        question: "How long does setup take?",
+        answer: "Most teams send their first traced request the same day. You change one base URL and add an API key.",
+      },
     ],
     email: "hello@veloce.ai",
     phone: "+1 (415) 890-4410",
@@ -128,6 +159,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "24/7 Automated Support · Live Engineers Mon–Fri",
     ctaHeadline: "Ready to accelerate your AI stack?",
     ctaSubheadline: "Deploy your first production pipeline in under 3 minutes. No credit card required.",
+    ctaLabel: "Talk to an engineer",
     socials: {
       website: "https://veloce.ai",
       twitter: "https://x.com/veloceai",
@@ -139,6 +171,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   restaurant: {
+    businessType: "restaurant",
     businessName: "Maison Solène",
     tagline: "Wood-fired seasonal gastronomy & natural cellar.",
     logoText: "SOLÈNE",
@@ -153,6 +186,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "OUR PHILOSOPHY",
     aboutHeadline: "Every plate begins with morning-harvested provenance.",
     aboutDescription: "Chef Julian Mercer and our kitchen team partner directly with biodynamic farms, line-caught fishermen, and heritage mills to craft a menu that shifts with the micro-seasons.",
+    aboutBody: [
+      "The dining room was once a printing workshop. We kept the brick, the tall windows and the long timber beams, and built the kitchen around a single open hearth.",
+      "Almost everything passes over that fire. Vegetables arrive in the morning, fish comes from day boats, and the menu is rewritten when the season asks for it.",
+      "Service is unhurried on purpose. Your table is yours for the evening.",
+    ],
     stats: [
       { value: "36", label: "Intimate Seats" },
       { value: "9", label: "Seasonal Courses" },
@@ -161,12 +199,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "CURATED MENU",
     offeringsHeadline: "Highlights from the hearth.",
+    offeringsIntro: "The menu changes with the season. These are the dishes our guests ask for most.",
     offerings: [
       {
         id: "r1",
         title: "Hokkaido Scallop Crudo",
         subtitle: "First Course",
         description: "White soy dashi, finger lime pearls, charred leek oil, and crispy buckwheat.",
+        details: "Sliced to order and served cold on stoneware. The char from the leek oil brings a little of the hearth to the first course.",
+        highlights: ["Raw", "Contains shellfish and soy"],
         price: "$28",
         badge: "Signature",
         meta: "Gluten-Free",
@@ -177,6 +218,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Hearth-Roasted Duck Breast",
         subtitle: "Main Course",
         description: "14-day dry-aged Crown duck, blackberry jus, smoked parsnip silk, and wild thyme.",
+        details: "Aged on the bone, scored, and roasted slowly beside the embers until the skin turns glassy.",
+        highlights: ["Aged 14 days", "Cooked over oak"],
         price: "$46",
         badge: "Chef's Pick",
         meta: "Wood-Fired",
@@ -187,6 +230,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Black Truffle Agnolotti",
         subtitle: "Handmade Pasta",
         description: "36-month Parmigiano fonduta, shaved Périgord truffle, and brown butter emulsion.",
+        details: "Rolled and folded by hand each afternoon, then finished in brown butter at the pass.",
+        highlights: ["Made daily", "Vegetarian"],
         price: "$34",
         badge: "Seasonal",
         meta: "Vegetarian",
@@ -197,6 +242,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Smoked Honey & Fig Tart",
         subtitle: "Dessert",
         description: "Caramelized puff pastry, roasted mission figs, crème fraîche ice cream, and sea salt.",
+        details: "Baked in the last heat of the evening fire and served warm.",
+        highlights: ["Baked to order", "Contains dairy and nuts"],
         price: "$18",
         badge: "Pastry",
         meta: "House-Made",
@@ -205,6 +252,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "TASTING EXPERIENCES",
     pricingHeadline: "Dine the way the evening calls for.",
+    pricingIntro: "Sit at the counter, settle into the dining room, or take the cellar for your own evening.",
     pricingTiers: [
       {
         id: "rp1",
@@ -262,6 +310,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "How far in advance do reservations open?",
         answer: "Tables release on the first of each month at 10:00 AM for the following calendar month.",
       },
+      {
+        id: "restaurant-faq-3",
+        question: "Do you have a dress code?",
+        answer: "No. Come as you are. Most guests dress smart casual.",
+      },
+      {
+        id: "restaurant-faq-4",
+        question: "Can I bring my own wine?",
+        answer: "Yes, one bottle per two guests. Corkage is $45 and is waived if you also order from our list.",
+      },
+      {
+        id: "restaurant-faq-5",
+        question: "Do you host private events?",
+        answer: "The cellar room seats up to 14. For larger groups, write to us and we will talk through the whole dining room.",
+      },
     ],
     email: "reservations@maisonsolene.com",
     phone: "+1 (212) 555-0194",
@@ -269,6 +332,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Tue–Sun: 5:30 PM – 11:00 PM · Closed Mondays",
     ctaHeadline: "Join us around the hearth.",
     ctaSubheadline: "Reservations open 30 days in advance. Walk-in bar seating available nightly.",
+    ctaLabel: "Reserve a table",
     socials: {
       instagram: "https://instagram.com/maisonsolene",
       website: "https://maisonsolene.com",
@@ -278,6 +342,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   agency: {
+    businessType: "agency",
     businessName: "Kinetix Studio",
     tagline: "Brand systems & digital products for category leaders.",
     logoText: "KINETIX®",
@@ -292,6 +357,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "WHO WE ARE",
     aboutHeadline: "Small senior teams. Zero agency layers.",
     aboutDescription: "You work directly with founding designers and creative engineers. No account managers, no bloated decks—just sharp strategy and relentless craft.",
+    aboutBody: [
+      "Kinetix began with two people and one rule: the person who designs it is in the room when it gets built. We still work that way.",
+      "Teams stay small, usually a designer, an engineer and a strategist. You see real work every week and decide what happens next.",
+      "We take on a few projects at a time so each one gets our full attention.",
+    ],
     stats: [
       { value: "48+", label: "Global Launches" },
       { value: "$1.8B", label: "Client Valuation Raised" },
@@ -300,12 +370,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "SELECTED WORK & CAPABILITIES",
     offeringsHeadline: "Recent partnerships that moved markets.",
+    offeringsIntro: "A closer look at the brands, products and websites we have made with our clients.",
     offerings: [
       {
         id: "a1",
         title: "Aether Robotics",
         subtitle: "Brand Identity + WebGL Flagship",
         description: "Complete visual overhaul and interactive 3D launch platform ahead of their $85M Series B.",
+        details: "Aether had a strong product and a brand that looked like everyone else's. We rebuilt the identity around how their robots move, then carried it into a website where visitors can take the machine apart.",
+        highlights: ["Brand strategy and identity", "Interactive product website", "Launch film direction"],
         badge: "2026",
         meta: "+240% Inbound",
         image: "https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=900&q=80",
@@ -315,6 +388,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Monolith Audio",
         subtitle: "E-Commerce + Design System",
         description: "Minimalist industrial brand world and headless storefront for Swiss-engineered studio monitors.",
+        details: "Monolith builds speakers for people who listen closely. We stripped the store back to product, sound and specification, and gave their team a design system they run themselves.",
+        highlights: ["Online store", "Design system", "Product photography direction"],
         badge: "Awwwards SOTD",
         meta: "4.8% Conversion",
         image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80",
@@ -324,6 +399,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Solis Finance",
         subtitle: "Product UI + Marketing Site",
         description: "Unified design language across iOS, web dashboard, and editorial launch campaign.",
+        details: "Solis had three products that felt like three companies. One shared language now covers the app, the dashboard and the website.",
+        highlights: ["iOS and web product design", "Shared component library", "Launch campaign"],
         badge: "Fintech",
         meta: "180k Signups",
         image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80",
@@ -333,6 +410,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Verdant Architecture",
         subtitle: "Digital Monograph",
         description: "Editorial portfolio and interactive spatial archive for an award-winning Nordic studio.",
+        details: "An archive of twenty years of buildings, arranged the way the studio thinks about them: by light, material and place.",
+        highlights: ["Editorial design", "Searchable project archive", "Print and digital"],
         badge: "Editorial",
         meta: "FWA Winner",
         image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
@@ -340,6 +419,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "ENGAGEMENT MODELS",
     pricingHeadline: "Clear scopes built for momentum.",
+    pricingIntro: "Fixed scopes with a clear start, end and price. Pick one or combine them.",
     pricingTiers: [
       {
         id: "ap1",
@@ -397,6 +477,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "Do you handle both design and engineering?",
         answer: "Yes. Every visual we design is engineered in-house using modern React, Next.js, and motion frameworks.",
       },
+      {
+        id: "agency-faq-3",
+        question: "What do you need from us to begin?",
+        answer: "A short call, your goals, and one person who can make decisions. We handle the plan from there.",
+      },
+      {
+        id: "agency-faq-4",
+        question: "Do we own the final work?",
+        answer: "Yes. On final payment you own the design files, the code and the brand assets.",
+      },
+      {
+        id: "agency-faq-5",
+        question: "Can you work with our own team?",
+        answer: "Often. We share files, code and a weekly call with your designers and engineers.",
+      },
     ],
     email: "newbusiness@kinetix.studio",
     phone: "+44 20 7946 0821",
@@ -404,6 +499,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Mon–Fri: 9:00 AM – 6:30 PM GMT",
     ctaHeadline: "Have an ambitious launch on the horizon?",
     ctaSubheadline: "Tell us what you're building. We reply to every inquiry within 24 hours.",
+    ctaLabel: "Start a project",
     socials: {
       twitter: "https://x.com/kinetixstudio",
       instagram: "https://instagram.com/kinetixstudio",
@@ -414,6 +510,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   "real-estate": {
+    businessType: "real-estate",
     businessName: "Aurelia Estates",
     tagline: "Architectural residences & private real estate advisory.",
     logoText: "AURELIA",
@@ -428,6 +525,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "THE ADVISORY",
     aboutHeadline: "Discretion, architectural literacy, and global reach.",
     aboutDescription: "Founded by former architects and private wealth advisors, Aurelia represents properties with singular design pedigree—both publicly and off-market.",
+    aboutBody: [
+      "Our founders trained as architects before they sold their first home. It shows in how we work: we read the plans, visit at different times of day, and know what a renovation really takes.",
+      "For sellers, that means a home presented with care to the people most likely to value it. For buyers, it means honest advice, including when to walk away.",
+      "We keep our client list short so a partner is always the one who picks up the phone.",
+    ],
     stats: [
       { value: "$3.4B", label: "Lifetime Volume" },
       { value: "140+", label: "Iconic Estates Sold" },
@@ -436,12 +538,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "EXCLUSIVE LISTINGS",
     offeringsHeadline: "Curated architectural residences.",
+    offeringsIntro: "Homes we represent today. Some are shown by private appointment only.",
     offerings: [
       {
         id: "re1",
         title: "Villa Veranda, Trousdale",
         subtitle: "Beverly Hills, CA",
         description: "Cantilevered limestone pavilion with 270-degree canyon views, infinity lap pool, and private gallery.",
+        details: "Set along the ridge, the house opens fully to the canyon on one side and to a walled garden on the other. The gallery wing was designed for a private collection and has its own entrance.",
+        highlights: ["Infinity lap pool", "Private gallery wing", "Canyon views from every bedroom"],
         price: "$18,900,000",
         badge: "Exclusive",
         meta: "6 Beds · 8 Baths · 9,400 sq ft",
@@ -452,6 +557,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "The Mercer Penthouse",
         subtitle: "SoHo, New York",
         description: "Full-floor triplex loft with 16-foot ceilings, private rooftop conservatory, and keyed elevator.",
+        details: "Three floors at the top of a cast-iron building, with original columns and new steel windows. The conservatory opens onto a planted roof terrace.",
+        highlights: ["Private keyed elevator", "Rooftop conservatory", "16-foot ceilings"],
         price: "$14,250,000",
         badge: "New Listing",
         meta: "4 Beds · 5 Baths · 5,800 sq ft",
@@ -462,6 +569,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Chalet Solitude",
         subtitle: "Aspen, Colorado",
         description: "Ski-in alpine sanctuary crafted in charred cedar, blackened steel, and floor-to-ceiling thermal glass.",
+        details: "The lodge sits directly on the run, sheltered by spruce. Living spaces face the valley, and a lower level holds the ski room, sauna and guest suites.",
+        highlights: ["Ski-in, ski-out", "Sauna and plunge pool", "Separate guest level"],
         price: "$22,500,000",
         badge: "Off-Market",
         meta: "5 Beds · 7 Baths · 8,100 sq ft",
@@ -472,6 +581,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Casa Bellagio",
         subtitle: "Lake Como, Italy",
         description: "Restored 19th-century waterfront villa featuring private boat slip, terraced olive groves, and spa.",
+        details: "A lakeside villa restored over four years by local craftsmen. Frescoed ceilings and terrazzo floors were saved, and the kitchen and baths are entirely new.",
+        highlights: ["Private boat slip", "Terraced olive grove", "Restored original frescoes"],
         price: "€11,800,000",
         badge: "Heritage",
         meta: "7 Beds · 8 Baths · 10,200 sq ft",
@@ -480,6 +591,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "CLIENT SERVICES",
     pricingHeadline: "Bespoke representation at every stage.",
+    pricingIntro: "Whether you are buying, selling or building, a partner leads from the first call to closing.",
     pricingTiers: [
       {
         id: "rep1",
@@ -537,6 +649,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "Do you handle international transactions?",
         answer: "Yes. Our cross-border legal and tax partners coordinate seamless closings across North America and Europe.",
       },
+      {
+        id: "real-estate-faq-3",
+        question: "How do I get a valuation?",
+        answer: "Contact us with the address and a few details. A partner visits and sends a written valuation, usually within a week.",
+      },
+      {
+        id: "real-estate-faq-4",
+        question: "What are your fees?",
+        answer: "They depend on the service and the property. We agree them in writing before any work begins.",
+      },
+      {
+        id: "real-estate-faq-5",
+        question: "Can I view a home by video?",
+        answer: "Yes. We offer live video tours for clients who are abroad or short on time.",
+      },
     ],
     email: "concierge@aureliaestates.com",
     phone: "+1 (310) 555-0182",
@@ -544,6 +671,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Private Appointments · 7 Days a Week",
     ctaHeadline: "Schedule a private consultation.",
     ctaSubheadline: "Whether acquiring a landmark home or positioning a property for sale, our partners are at your service.",
+    ctaLabel: "Arrange a viewing",
     socials: {
       instagram: "https://instagram.com/aureliaestates",
       linkedin: "https://linkedin.com/company/aureliaestates",
@@ -553,6 +681,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   healthcare: {
+    businessType: "healthcare",
     businessName: "Veridian Health",
     tagline: "Preventive medicine, longevity & modern clinical care.",
     logoText: "VERIDIAN",
@@ -567,6 +696,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "PATIENT-FIRST CARE",
     aboutHeadline: "Where clinical precision meets human warmth.",
     aboutDescription: "We reimagined the clinic experience from the ground up—zero waiting room friction, transparent lab insights, and dedicated physicians who know your full story.",
+    aboutBody: [
+      "We opened Veridian because good doctors kept telling us the same thing: they needed more time with each patient. So we built the clinic around longer visits.",
+      "Your physician, your results and your care plan live in one place, and you can message your care team between visits.",
+      "The clinic itself is quiet and bright, with no crowded waiting room.",
+    ],
     stats: [
       { value: "4.98★", label: "Patient Rating" },
       { value: "60 min", label: "Average Visit Time" },
@@ -575,12 +709,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "CLINICAL SPECIALTIES",
     offeringsHeadline: "Comprehensive care under one calm roof.",
+    offeringsIntro: "See what each visit involves, how long it takes and what it costs before you book.",
     offerings: [
       {
         id: "h1",
         title: "Executive Longevity Panel",
         subtitle: "Preventive Diagnostics",
         description: "Full-body MRI coordination, 120+ blood biomarkers, VO2 max, and a personalized 12-month health roadmap.",
+        details: "Your visit starts with blood tests and a fitness assessment. About two weeks later you sit down with a physician for a full review and leave with a plan for the year.",
+        highlights: ["120+ blood markers", "Fitness and body composition tests", "Written 12-month plan"],
         price: "$650",
         badge: "Most Popular",
         meta: "90-min review",
@@ -591,6 +728,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Aesthetic Dermatology",
         subtitle: "Skin & Laser",
         description: "Medical-grade laser resurfacing, regenerative biostimulators, and bespoke clinical skincare.",
+        details: "A dermatologist looks at your skin first and recommends the least invasive option that will work. You get the plan and the price before any treatment.",
+        highlights: ["Led by dermatologists", "Clear pricing before treatment", "Follow-up visit included"],
         price: "From $320",
         badge: "MD Led",
         meta: "Zero downtime options",
@@ -601,6 +740,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Precision Dental Studio",
         subtitle: "Restorative & Cosmetic",
         description: "Digital 3D smile design, painless laser hygiene, and ultra-thin ceramic veneers.",
+        details: "We scan rather than use moulds, so you can see your new smile on screen before you decide. Most hygiene visits take under an hour.",
+        highlights: ["3D scans, no moulds", "See results before treatment", "Evening appointments"],
         price: "From $240",
         badge: "3D Guided",
         meta: "Insurance friendly",
@@ -611,6 +752,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Integrative Primary Care",
         subtitle: "Ongoing Care",
         description: "Direct messaging with your physician, same-day sick visits, and coordinated specialist referrals.",
+        details: "One physician who knows your history. Message them directly, get same-day care when you are unwell, and let us arrange specialists when you need them.",
+        highlights: ["Same-day sick visits", "Direct messages to your doctor", "Referrals arranged for you"],
         price: "$190/mo",
         badge: "Membership",
         meta: "24/7 Care Team",
@@ -619,6 +762,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "MEMBERSHIPS & CARE PLANS",
     pricingHeadline: "Transparent care without surprise bills.",
+    pricingIntro: "Choose a membership for ongoing care, or pay for a single visit.",
     pricingTiers: [
       {
         id: "hp1",
@@ -676,6 +820,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "How quickly can I see a physician?",
         answer: "New patients are typically seen within 48 hours, with same-day appointments reserved for active members.",
       },
+      {
+        id: "healthcare-faq-3",
+        question: "What should I bring to my first visit?",
+        answer: "A photo ID, a list of your medicines, and any recent test results you have.",
+      },
+      {
+        id: "healthcare-faq-4",
+        question: "Can I change or cancel an appointment?",
+        answer: "Yes, free of charge up to 24 hours before your visit.",
+      },
+      {
+        id: "healthcare-faq-5",
+        question: "Do you offer video visits?",
+        answer: "Yes, for follow-ups, results and many common concerns. Your care team will tell you if you need to come in.",
+      },
     ],
     email: "care@veridianhealth.com",
     phone: "+1 (646) 555-0148",
@@ -683,6 +842,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Mon–Sat: 7:30 AM – 7:00 PM",
     ctaHeadline: "Experience calmer, smarter healthcare.",
     ctaSubheadline: "Book your initial 60-minute consultation online in under two minutes.",
+    ctaLabel: "Book a visit",
     socials: {
       instagram: "https://instagram.com/veridianhealth",
       linkedin: "https://linkedin.com/company/veridianhealth",
@@ -692,6 +852,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   fitness: {
+    businessType: "fitness",
     businessName: "KINETIC LAB",
     tagline: "Strength, conditioning & biometric recovery club.",
     logoText: "KINETIC",
@@ -706,6 +867,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "THE PERFORMANCE ECOSYSTEM",
     aboutHeadline: "Not a crowded gym. A precision training club.",
     aboutDescription: "We cap total membership to guarantee zero wait times on competition racks, custom Italian machines, infrared saunas, and 39°F cold plunges.",
+    aboutBody: [
+      "Kinetic Lab was built by coaches who were tired of queueing for racks. We cap membership, so there is room to train at any hour.",
+      "Strength, conditioning, mobility and recovery sit under one roof. You can lift, ride, stretch and finish with heat and cold in a single visit.",
+      "New to training? Every member starts with a coach who checks how you move and writes your first plan.",
+    ],
     stats: [
       { value: "18,000", label: "Sq Ft Flagship" },
       { value: "42", label: "Weekly Classes" },
@@ -714,12 +880,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "TRAINING & RECOVERY",
     offeringsHeadline: "Four pillars of human performance.",
+    offeringsIntro: "Small groups with a coach in the room. Pick one focus or mix them through your week.",
     offerings: [
       {
         id: "fit1",
         title: "Hypertrophy & Strength",
         subtitle: "Coach-Led · 50 min",
         description: "Progressive overload blocks using velocity trackers, Eleiko barbells, and strict form coaching.",
+        details: "You follow a written plan in six-week blocks. Coaches track your lifts, correct your form and adjust the weight as you get stronger.",
+        highlights: ["Six-week training blocks", "Coach checks every lift", "All levels, from first barbell to competition"],
         badge: "Daily",
         meta: "Max 12 athletes",
         image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80",
@@ -729,6 +898,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Reformer Pilates & Mobility",
         subtitle: "Core & Alignment · 45 min",
         description: "Low-impact architectural strength and spinal decompression on bespoke maple reformers.",
+        details: "Slow, controlled work on the reformer that builds strength around the spine and hips. It pairs well with heavy lifting and suits people coming back from injury.",
+        highlights: ["One reformer per person", "Easy on the joints", "Beginner classes every week"],
         badge: "Studio B",
         meta: "All levels",
         image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80",
@@ -738,6 +909,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Contrast Recovery Suite",
         subtitle: "Sauna + Cold Plunge",
         description: "200°F Finnish cedar sauna paired with dual ozone-filtered cold plunges and red-light panels.",
+        details: "Move between heat and cold at your own pace. The suite is open whenever the club is, and a coach can show you how to start.",
+        highlights: ["Cedar sauna", "Two cold plunges", "Red-light panels"],
         badge: "Included",
         meta: "Unlimited access",
         image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
@@ -747,6 +920,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Metabolic Conditioning",
         subtitle: "Zone 2–5 Engine · 45 min",
         description: "Ergometer intervals, sled work, and heart-rate zone telemetry built to skyrocket VO2 max.",
+        details: "Bike, row, ski and sled in timed rounds. Your heart rate is on the screen, so you know when to push and when to ease off.",
+        highlights: ["Live heart-rate screen", "Scales to your fitness", "45 minutes, start to finish"],
         badge: "High Output",
         meta: "Live HR screen",
         image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80",
@@ -754,6 +929,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "CLUB MEMBERSHIPS",
     pricingHeadline: "Invest in your strongest decade.",
+    pricingIntro: "Month to month, with no joining fee. Freeze it when you travel.",
     pricingTiers: [
       {
         id: "fp1",
@@ -811,6 +987,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "Is there a long-term annual contract?",
         answer: "No. All memberships are month-to-month with simple 30-day notice or free travel freeze.",
       },
+      {
+        id: "fitness-faq-3",
+        question: "I'm a beginner. Is this for me?",
+        answer: "Yes. Your first session is with a coach, and every class has options for different levels.",
+      },
+      {
+        id: "fitness-faq-4",
+        question: "What should I bring?",
+        answer: "Training clothes, clean shoes and a water bottle. We provide towels, mats and lockers.",
+      },
+      {
+        id: "fitness-faq-5",
+        question: "Is there parking?",
+        answer: "Yes, there is a public garage next door and bike racks at the entrance.",
+      },
     ],
     email: "membership@kineticlab.club",
     phone: "+1 (312) 555-0177",
@@ -818,6 +1009,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Open Daily: 5:00 AM – 10:00 PM",
     ctaHeadline: "Your first 7 days are on us.",
     ctaSubheadline: "Step inside Kinetic Lab and experience training built without compromises.",
+    ctaLabel: "Try a session",
     socials: {
       instagram: "https://instagram.com/kineticlabclub",
       twitter: "https://x.com/kineticlabclub",
@@ -827,6 +1019,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   ecommerce: {
+    businessType: "ecommerce",
     businessName: "ATELIER NORR",
     tagline: "Architectural objects & everyday essentials crafted to last.",
     logoText: "NORR",
@@ -841,6 +1034,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "CRAFT & PROVENANCE",
     aboutHeadline: "Fewer things, built impossibly well.",
     aboutDescription: "We reject planned obsolescence. Every Atelier Norr piece is modular, repairable, backed by a 10-year warranty, and produced in small numbered batches.",
+    aboutBody: [
+      "Atelier Norr began with a broken pair of headphones that nobody would repair. We took them apart, learned why, and started designing things that can be opened, fixed and kept.",
+      "We work with a handful of family workshops and make each edition in small batches. When a part wears out, you can order it or send the piece back to us.",
+      "Fewer products means we can spend longer on each one.",
+    ],
     stats: [
       { value: "10 Yr", label: "Repair Warranty" },
       { value: "100%", label: "Recycled Alloy" },
@@ -849,12 +1047,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "FEATURED COLLECTION",
     offeringsHeadline: "Small-batch essentials.",
+    offeringsIntro: "Made in small batches. When an edition sells out, the next one is usually a little better.",
     offerings: [
       {
         id: "e1",
         title: "Norr One Studio Headphones",
         subtitle: "Machined Titanium · ANC",
         description: "45mm beryllium drivers, 60-hour battery, replaceable lambskin ear cushions, and lossless USB-C audio.",
+        details: "The headband, cushions, battery and cable all come apart with one tool, so a worn part never means a new pair. The sound is tuned to be natural rather than loud.",
+        highlights: ["60-hour battery", "Every part can be replaced", "Works wired or wireless"],
         price: "$389",
         badge: "Bestseller",
         meta: "3 Finishes",
@@ -865,6 +1066,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Chrono Field Watch 38mm",
         subtitle: "Swiss Automatic",
         description: "Sapphire crystal, grade-5 titanium case, 100m water resistance, and Super-LumiNova indices.",
+        details: "A field watch sized for everyday wear. The case is numbered and made in one run of 500, and the strap swaps without tools.",
+        highlights: ["Automatic movement", "Water resistant to 100 m", "Numbered edition of 500"],
         price: "$640",
         badge: "Limited 500",
         meta: "Numbered Case",
@@ -875,6 +1078,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Weekender Carryall 32L",
         subtitle: "Waxed Canvas & Leather",
         description: "Weatherproof Scottish canvas with suspended 16-inch laptop sleeve and solid brass hardware.",
+        details: "Sized for most cabin limits, with a wide opening so you can see everything you packed. The canvas can be waxed again at home.",
+        highlights: ["Fits a 16-inch laptop", "Weatherproof canvas", "Solid brass hardware"],
         price: "$295",
         badge: "New Drop",
         meta: "Carry-On Ready",
@@ -885,6 +1090,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Hinoki & Cedar Room Elixir",
         subtitle: "Botanical Apothecary · 100ml",
         description: "Small-batch cold-pressed Japanese cypress, smoked cedarwood, and wild bergamot oil.",
+        details: "A dry, woody scent that fills a room slowly. Refills cost less than a new bottle and arrive in recyclable packaging.",
+        highlights: ["Natural oils only", "About three months of use", "Refills available"],
         price: "$78",
         badge: "Organic",
         meta: "Refillable Glass",
@@ -893,6 +1100,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "CURATED SETS",
     pricingHeadline: "Save when you collect the system.",
+    pricingIntro: "Pieces that belong together, for less than buying them one by one.",
     pricingTiers: [
       {
         id: "ep1",
@@ -950,6 +1158,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "Do you ship internationally with duties included?",
         answer: "Yes. We ship DDP (Delivered Duty Paid) to 65+ countries with zero surprise customs fees.",
       },
+      {
+        id: "ecommerce-faq-3",
+        question: "What is your return policy?",
+        answer: "Try anything at home for 30 days. If it isn't right, send it back for a full refund.",
+      },
+      {
+        id: "ecommerce-faq-4",
+        question: "How do I order a replacement part?",
+        answer: "Write to us with your serial number. Most parts ship within two working days.",
+      },
+      {
+        id: "ecommerce-faq-5",
+        question: "Can I visit the showroom?",
+        answer: "Yes. Our Copenhagen showroom is open Tuesday to Saturday, no appointment needed.",
+      },
     ],
     email: "concierge@ateliernorr.com",
     phone: "+45 33 14 28 90",
@@ -957,6 +1180,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Showroom Tue–Sat: 11:00 AM – 6:00 PM · Online 24/7",
     ctaHeadline: "Join the Edition 05 private list.",
     ctaSubheadline: "Get early access to small-batch drops and studio journal notes. Never spam.",
+    ctaLabel: "Order this piece",
     socials: {
       instagram: "https://instagram.com/ateliernorr",
       twitter: "https://x.com/ateliernorr",
@@ -966,6 +1190,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   consulting: {
+    businessType: "consulting",
     businessName: "Sovereign & Mercer",
     tagline: "Strategic legal, M&A & corporate finance counsel.",
     logoText: "SOVEREIGN",
@@ -980,6 +1205,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "THE FIRM",
     aboutHeadline: "Partner-led judgment without institutional friction.",
     aboutDescription: "Every engagement is led directly by senior partners with decades of Wall Street, Magic Circle, and Silicon Valley transaction experience.",
+    aboutBody: [
+      "Sovereign & Mercer was founded by partners who wanted to practise without layers. The person who gives you advice is the person who does the work.",
+      "We bring legal, tax and finance together at one table, so you get a single answer rather than three opinions that disagree.",
+      "We say so early when a deal should not go ahead.",
+    ],
     stats: [
       { value: "$42B+", label: "Advised Transactions" },
       { value: "28", label: "Senior Partners" },
@@ -988,12 +1218,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "PRACTICE PILLARS",
     offeringsHeadline: "Focused expertise where stakes are highest.",
+    offeringsIntro: "Four areas, led by partners who have spent their careers in them.",
     offerings: [
       {
         id: "c1",
         title: "Mergers & Acquisitions",
         subtitle: "Buy-Side & Sell-Side",
         description: "End-to-end structuring, diligence, and negotiation for mid-market to $2B+ strategic exits.",
+        details: "We join early, while the price and the structure can still be shaped. One team runs diligence, documents and negotiation, so nothing is lost between advisers.",
+        highlights: ["Deal structure and pricing", "Legal and tax diligence", "Support after closing"],
         badge: "01",
         meta: "Global Cross-Border",
         image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
@@ -1003,6 +1236,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Venture & Growth Capital",
         subtitle: "Series A to Pre-IPO",
         description: "Clean term sheets, secondary liquidity, and governance frameworks that protect founder alignment.",
+        details: "We have sat on both sides of the table and know which terms matter in three years' time. You get plain advice on control, dilution and exit.",
+        highlights: ["Term sheet review", "Cap table planning", "Board and shareholder agreements"],
         badge: "02",
         meta: "180+ Financings",
         image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
@@ -1012,6 +1247,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Fractional CFO & Tax Strategy",
         subtitle: "Financial Advisory",
         description: "Audit-ready financial modeling, international tax structuring, and board reporting.",
+        details: "Senior finance leadership without a full-time hire. We build the model, prepare the board pack and keep your tax position in order as you grow.",
+        highlights: ["Monthly board reporting", "Fundraising model", "International tax planning"],
         badge: "03",
         meta: "GAAP & IFRS",
         image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
@@ -1021,6 +1258,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "AI, IP & Regulatory Defense",
         subtitle: "Technology Counsel",
         description: "Global privacy compliance, patent portfolio strategy, and commercial enterprise contracting.",
+        details: "Rules for data and AI change quickly. We tell you what applies to your product, fix what needs fixing and defend your position when it is challenged.",
+        highlights: ["Privacy and AI compliance", "Patents and trademarks", "Commercial contracts"],
         badge: "04",
         meta: "US · EU · UK",
         image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80",
@@ -1028,6 +1267,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "ADVISORY STRUCTURES",
     pricingHeadline: "Aligned fee models built on transparency.",
+    pricingIntro: "We agree the scope and the fee before we start, so there are no surprises later.",
     pricingTiers: [
       {
         id: "cp1",
@@ -1085,6 +1325,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "Which jurisdictions do you practice in?",
         answer: "We operate offices in New York, London, Zurich, and Singapore with licensed counsel across US, UK, and EU frameworks.",
       },
+      {
+        id: "consulting-faq-3",
+        question: "Who will I work with day to day?",
+        answer: "A senior partner leads every matter, supported by a small team you meet at the start.",
+      },
+      {
+        id: "consulting-faq-4",
+        question: "Do you work with early-stage companies?",
+        answer: "Yes. Many clients come to us before their first institutional round.",
+      },
+      {
+        id: "consulting-faq-5",
+        question: "How quickly can you start?",
+        answer: "Usually within a week, once conflict checks are complete. Urgent matters can begin sooner.",
+      },
     ],
     email: "partners@sovereignmercer.com",
     phone: "+1 (212) 555-0160",
@@ -1092,6 +1347,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Mon–Fri: 8:00 AM – 8:00 PM EST · Deal Desk 24/7",
     ctaHeadline: "Discuss your next strategic move in confidence.",
     ctaSubheadline: "Connect directly with a managing partner within one business day.",
+    ctaLabel: "Speak to a partner",
     socials: {
       linkedin: "https://linkedin.com/company/sovereignmercer",
       website: "https://sovereignmercer.com",
@@ -1101,6 +1357,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   education: {
+    businessType: "education",
     businessName: "Lumina Academy",
     tagline: "Cohort-based mastery for product builders & design leaders.",
     logoText: "LUMINA",
@@ -1115,6 +1372,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "WHY COHORT LEARNING WORKS",
     aboutHeadline: "Stop watching passive videos. Build real work.",
     aboutDescription: "Most online courses have a 7% completion rate. Lumina achieves 94% completion through live build labs, peer accountability, and direct feedback from principal mentors.",
+    aboutBody: [
+      "Lumina was started by a group of designers and engineers who learned most from colleagues, not courses. We wanted to teach the way good teams work: in the open, with feedback.",
+      "Each cohort is small. You build a project of your own, show it every week, and leave with something you can put in front of an employer or a client.",
+      "All mentors work in the field today and teach what they use.",
+    ],
     stats: [
       { value: "94%", label: "Completion Rate" },
       { value: "3,800+", label: "Global Alumni" },
@@ -1123,12 +1385,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "CURRICULUM MODULES",
     offeringsHeadline: "Six weeks from fundamentals to flagship capstone.",
+    offeringsIntro: "What you will learn each week, and what you will have made by the end of it.",
     offerings: [
       {
         id: "ed1",
         title: "Week 1–2: Strategic Foundations",
         subtitle: "Systems Thinking & Architecture",
         description: "Deconstruct world-class products, define crisp problem spaces, and build reusable frameworks.",
+        details: "You choose the problem your project will solve and test whether it is worth solving. By the end of week two you have a clear brief and a first structure.",
+        highlights: ["Pick and test your idea", "Map users and needs", "Written project brief"],
         badge: "Module 01",
         meta: "4 Live Sessions",
         image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
@@ -1138,6 +1403,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Week 3–4: AI-Native Execution",
         subtitle: "Rapid Prototyping & Craft",
         description: "Pair modern engineering and AI workflows to move from concept to interactive production prototypes.",
+        details: "You move from sketch to something people can use. Mentors review your work live and show how they would approach it.",
+        highlights: ["Build a working prototype", "Live reviews with mentors", "Test with five real users"],
         badge: "Module 02",
         meta: "Hands-on Labs",
         image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
@@ -1147,6 +1414,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Week 5: Executive Storytelling",
         subtitle: "Influence & Leadership",
         description: "Present decisions with clarity, align stakeholders, and lead high-velocity cross-functional teams.",
+        details: "Good work needs a clear story. You practise presenting to people who disagree with you and learn how to answer them.",
+        highlights: ["Present to a panel", "One-to-one feedback", "Case study first draft"],
         badge: "Module 03",
         meta: "1:1 Critique",
         image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80",
@@ -1156,6 +1425,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Week 6: Demo Day & Capstone",
         subtitle: "Portfolio Launch",
         description: "Ship your capstone live in front of industry leaders and receive a verified Lumina distinction.",
+        details: "You show your finished project to mentors, alumni and invited companies, then publish it as a case study.",
+        highlights: ["Live presentation", "Finished case study", "Introduction to the alumni network"],
         badge: "Capstone",
         meta: "Live Showcase",
         image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80",
@@ -1163,6 +1434,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "TUITION & ENROLLMENT",
     pricingHeadline: "Invest in career-defining skills.",
+    pricingIntro: "Learn at your own pace, join a live cohort, or work one to one with a mentor.",
     pricingTiers: [
       {
         id: "edp1",
@@ -1220,6 +1492,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "What if I miss a live session?",
         answer: "Every live workshop is recorded in 4K and uploaded within 2 hours, along with full transcripts and templates.",
       },
+      {
+        id: "education-faq-3",
+        question: "How much time do I need each week?",
+        answer: "Plan for six to eight hours: two live sessions and time on your own project.",
+      },
+      {
+        id: "education-faq-4",
+        question: "Do I need experience?",
+        answer: "You should know the basics of design, product or code. We help you find the right starting point before you enrol.",
+      },
+      {
+        id: "education-faq-5",
+        question: "Can I get a refund?",
+        answer: "Yes. If the course isn't right for you, tell us within the first week for a full refund.",
+      },
     ],
     email: "admissions@luminaacademy.io",
     phone: "+1 (415) 555-0139",
@@ -1227,6 +1514,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Admissions Desk Mon–Fri: 9:00 AM – 6:00 PM PT",
     ctaHeadline: "Ready to level up with our next cohort?",
     ctaSubheadline: "Lock in your seat before enrollment closes. 100% 14-day satisfaction guarantee.",
+    ctaLabel: "Apply now",
     socials: {
       twitter: "https://x.com/luminaacademy",
       linkedin: "https://linkedin.com/school/luminaacademy",
@@ -1236,6 +1524,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
   },
 
   hospitality: {
+    businessType: "hospitality",
     businessName: "Casa Solis Sanctuary",
     tagline: "Coastal boutique suites, thermal spa & curated retreats.",
     logoText: "CASA SOLIS",
@@ -1250,6 +1539,11 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     aboutLabel: "THE SANCTUARY",
     aboutHeadline: "Designed to slow time down to the rhythm of the tide.",
     aboutDescription: "Built from local travertine, hand-loomed linen, and native olive timber, Casa Solis offers radical quietude just 40 minutes from the international airport.",
+    aboutBody: [
+      "The house was a summer residence for a family of olive growers. We restored it slowly with local builders, using the stone, timber and lime plaster that were already here.",
+      "There is no schedule to follow. Swim before breakfast, walk the cliff path, read in the shade, or ask us to plan the day for you.",
+      "Much of what we serve grows on our own terraces or comes from the harbour below.",
+    ],
     stats: [
       { value: "24", label: "Private Suites" },
       { value: "360°", label: "Ocean & Cove Views" },
@@ -1258,12 +1552,15 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     offeringsLabel: "SUITES & EXPERIENCES",
     offeringsHeadline: "Spaces crafted for deep rest.",
+    offeringsIntro: "Rooms, villas and experiences, each with its own character and view.",
     offerings: [
       {
         id: "ho1",
         title: "Cliffside Plunge Suite",
         subtitle: "85 m² · Ocean Panorama",
         description: "Heated infinity plunge pool, sunken travertine soaking tub, and private sunset terrace.",
+        details: "The suite faces west, so the evening light comes all the way in. Doors fold back to join the bedroom and the terrace, and the pool is heated all year.",
+        highlights: ["Private heated pool", "Sunset terrace", "Breakfast served in your suite"],
         price: "$680 / night",
         badge: "Signature",
         meta: "King · Sleeps 2",
@@ -1274,6 +1571,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "The Olive Grove Villa",
         subtitle: "160 m² · Two-Bedroom",
         description: "Secluded walled garden, outdoor rain shower, private chef kitchen, and dedicated butler.",
+        details: "A house of its own among old olive trees, with two bedrooms on opposite sides of a courtyard. A chef can cook for you, or you can use the kitchen yourself.",
+        highlights: ["Walled private garden", "Full kitchen", "Suits families and friends"],
         price: "$1,250 / night",
         badge: "Private Villa",
         meta: "2 Kings · Sleeps 4",
@@ -1284,6 +1583,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Thermal Cave & Hammam",
         subtitle: "Wellness Sanctuary",
         description: "Mineral-rich saltwater pools, eucalyptus steam caverns, and botanical body rituals.",
+        details: "Three pools at different temperatures, cut into the rock beneath the house. Guests have the baths to themselves, and treatments can be booked each morning.",
+        highlights: ["Open to all guests", "Massage and body treatments", "Quiet hours after 7 pm"],
         price: "Included",
         badge: "Wellness",
         meta: "Daily 7am – 9pm",
@@ -1294,6 +1595,8 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         title: "Sunset Yacht & Cove Charter",
         subtitle: "Curated Excursion",
         description: "Private 48-foot wooden Riva charter along hidden sea caves with sommelier picnic.",
+        details: "Leave from our own jetty in the late afternoon, swim in coves you can only reach by water, and come home after sunset.",
+        highlights: ["Up to six guests", "Skipper included", "Picnic and drinks on board"],
         price: "$490 / charter",
         badge: "Curated",
         meta: "4 Hours",
@@ -1302,6 +1605,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     ],
     pricingLabel: "SEASONAL STAYS & PACKAGES",
     pricingHeadline: "Curated escapes with every detail handled.",
+    pricingIntro: "Rates include breakfast and use of the thermal baths. Book with us directly for the best price.",
     pricingTiers: [
       {
         id: "hop1",
@@ -1359,6 +1663,21 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
         question: "What is your cancellation policy?",
         answer: "Flexible date changes or full refund up to 14 days prior to check-in.",
       },
+      {
+        id: "hospitality-faq-3",
+        question: "What time is check-in and check-out?",
+        answer: "Check-in is from 3 pm and check-out is by 11 am. We are happy to store your bags.",
+      },
+      {
+        id: "hospitality-faq-4",
+        question: "Are children welcome?",
+        answer: "Yes. The Olive Grove Villa suits families best, and we can arrange childcare with notice.",
+      },
+      {
+        id: "hospitality-faq-5",
+        question: "When is the best time to visit?",
+        answer: "May, June and September are warm and quiet. July and August are the busiest months.",
+      },
     ],
     email: "stay@casasolis.com",
     phone: "+34 971 555 019",
@@ -1366,6 +1685,7 @@ export const CATEGORY_DEFAULTS: Record<BusinessCategoryId, BusinessData> = {
     hours: "Concierge Available 24 Hours",
     ctaHeadline: "Your cliffside suite awaits.",
     ctaSubheadline: "Reserve directly for complimentary daily breakfast, thermal spa access, and late check-out.",
+    ctaLabel: "Check availability",
     socials: {
       instagram: "https://instagram.com/casasolis",
       website: "https://casasolis.com",

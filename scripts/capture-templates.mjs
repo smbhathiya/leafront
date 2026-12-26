@@ -5,7 +5,7 @@
 //
 // Needs Chrome or Edge. Set BROWSER_PATH if it isn't found, SITE to change the URL.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -25,8 +25,8 @@ const browserPath = [
 ].find((p) => p && existsSync(p));
 if (!browserPath) throw new Error("Chrome or Edge not found. Set BROWSER_PATH.");
 
-const sitemap = await (await fetch(`${SITE}/sitemap.xml`)).text();
-const all = [...sitemap.matchAll(/\/studio\/([a-z0-9-]+)</g)].map((m) => m[1]);
+const registry = readFileSync("lib/templates/registry.ts", "utf8");
+const all = [...registry.matchAll(/^    id: "([a-z0-9-]+)"/gm)].map((m) => m[1]);
 const only = process.argv.slice(2);
 const ids = only.length ? all.filter((id) => only.includes(id)) : all;
 
@@ -72,7 +72,7 @@ const send = (method, params = {}, sessionId) =>
 const READY = `new Promise(async (done) => {
   const until = Date.now() + 15000;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  while (!document.querySelector("h1") && Date.now() < until) await wait(100);
+  while (!(document.querySelector("main h1")?.getBoundingClientRect().height > 0) && Date.now() < until) await wait(100);
   // Hidden rather than removed: React would put it back while starting up.
   const style = document.createElement("style");
   style.textContent = 'nav[aria-label="Leafront"] { display: none !important }';
@@ -89,7 +89,11 @@ const READY = `new Promise(async (done) => {
 })`;
 
 async function capture(id) {
-  const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+  const { targetId } = await send("Target.createTarget", {
+    url: "about:blank",
+    // Pages in background tabs are never drawn, so each gets a window
+    newWindow: true,
+  });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   await send(
     "Emulation.setDeviceMetricsOverride",

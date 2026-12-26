@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import { SimpleZip } from "./simpleZip";
 import { GITHUB_URL } from "../site";
+import { solid } from "../../components/templates/site/color";
+import { allPages, hasDetails, mainPages, pathOf } from "../../components/templates/site/pages";
 import { BusinessData, TemplateMeta } from "../templates/types";
 
 function slugify(value: string): string {
@@ -12,17 +14,41 @@ function slugify(value: string): string {
   return s || "business-website";
 }
 
-function rewriteComponentImports(source: string): string {
+/** Points imports at where the files sit in the exported project. */
+function rewriteImports(source: string, types: string): string {
   return source
-    .replace(
-      /from\s+["'](?:\.\.\/)+lib\/templates\/types["']/g,
-      'from "../data/types"'
-    )
-    .replace(
-      /from\s+["']@\/lib\/templates\/types["']/g,
-      'from "../data/types"'
-    )
-    .replace(/from\s+["']\.\.\/shared["']/g, 'from "./shared"');
+    .replace(/from\s+["'](?:\.\.\/)+lib\/templates\/types["']/g, `from "${types}"`)
+    .replace(/from "\.\.\/(shared|site\/\w+)"/g, (match, file) =>
+      types === "../data/types" ? `from "./${file}"` : match
+    );
+}
+
+function readSource(...parts: string[]): string {
+  return fs
+    .readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), ...parts), "utf8")
+    .replace(/\r\n/g, "\n");
+}
+
+/** Code of one page. `depth` is how many folders it sits below "app". */
+function pageSource(pagePath: string, depth: number): string {
+  const up = "../".repeat(depth + 1);
+  return `import Template from "${up}components/Template";
+import { StructuredData, pageMetadata } from "${up}components/site/seo";
+import { siteData } from "${up}data/siteData";
+
+const path = ${JSON.stringify(pagePath)};
+
+export const metadata = pageMetadata(siteData, path);
+
+export default function Page() {
+  return (
+    <>
+      <StructuredData data={siteData} path={path} />
+      <Template data={siteData} path={path} />
+    </>
+  );
+}
+`;
 }
 
 export async function buildNextProjectZip(
@@ -48,19 +74,12 @@ export async function buildNextProjectZip(
     throw new Error(`Template component not found at ${template.componentPath}`);
   }
 
-  const typesAbsPath = path.join(
+  const siteDir = path.join(
     /*turbopackIgnore: true*/ process.cwd(),
-    "lib",
+    "components",
     "templates",
-    "types.ts"
+    "site"
   );
-  const rawComponent = fs.readFileSync(componentAbsPath, "utf8");
-  const rawTypes = fs.readFileSync(typesAbsPath, "utf8");
-  const rawShared = fs.readFileSync(
-    path.join(/*turbopackIgnore: true*/ process.cwd(), "components", "templates", "shared.tsx"),
-    "utf8"
-  );
-  const cleanComponent = rewriteComponentImports(rawComponent);
 
   // package.json
   const packageJson = {
@@ -193,10 +212,6 @@ next-env.d.ts
     "app/globals.css",
     `@import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   overflow-x: hidden;
 }
@@ -204,18 +219,9 @@ body {
   );
 
   // app/layout.tsx
-  const safeTitle = JSON.stringify(data.seoTitle || data.businessName);
-  const safeDesc = JSON.stringify(data.seoDescription || data.tagline);
-
   add(
     "app/layout.tsx",
-    `import type { Metadata } from "next";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: ${safeTitle},
-  description: ${safeDesc},
-};
+    `import "./globals.css";
 
 export default function RootLayout({
   children,
@@ -223,7 +229,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -236,20 +242,110 @@ export default function RootLayout({
 `
   );
 
-  // app/page.tsx
+  // One route per page
+  for (const page of mainPages(data)) {
+    const folder = page.path.slice(1);
+    add(folder ? `app/${folder}/page.tsx` : "app/page.tsx", pageSource(page.path, folder ? 1 : 0));
+  }
+
+  // One route per service, project, property or product
+  if (hasDetails(data) && data.offerings.length > 0) {
+    const list = pathOf(data, "offerings");
+    add(
+      `app${list}/[slug]/page.tsx`,
+      `import type { Metadata } from "next";
+import Template from "../../../components/Template";
+import { itemSlug } from "../../../components/site/pages";
+import { StructuredData, pageMetadata } from "../../../components/site/seo";
+import { siteData } from "../../../data/siteData";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+// Addresses that aren't in the list below show the "not found" page.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return siteData.offerings.map((item) => ({ slug: itemSlug(siteData, item) }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return pageMetadata(siteData, \`${list}/\${(await params).slug}\`);
+}
+
+export default async function Page({ params }: Props) {
+  const path = \`${list}/\${(await params).slug}\`;
+  return (
+    <>
+      <StructuredData data={siteData} path={path} />
+      <Template data={siteData} path={path} />
+    </>
+  );
+}
+`
+    );
+  }
+
+  // Search engines
   add(
-    "app/page.tsx",
-    `import Template from "../components/Template";
+    "app/sitemap.ts",
+    `import type { MetadataRoute } from "next";
+import { allPages } from "../components/site/pages";
+import { siteUrl } from "../components/site/seo";
 import { siteData } from "../data/siteData";
 
-export default function HomePage() {
-  return <Template data={siteData} />;
+export default function sitemap(): MetadataRoute.Sitemap {
+  const root = siteUrl(siteData);
+  return allPages(siteData).map((page) => ({ url: \`\${root}\${page.path}\` }));
 }
+`
+  );
+  add(
+    "app/robots.ts",
+    `import type { MetadataRoute } from "next";
+import { siteUrl } from "../components/site/seo";
+import { siteData } from "../data/siteData";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: \`\${siteUrl(siteData)}/sitemap.xml\`,
+  };
+}
+`
+  );
+  add(
+    "app/not-found.tsx",
+    `import type { Metadata } from "next";
+import Template from "../components/Template";
+import { siteData } from "../data/siteData";
+
+export const metadata: Metadata = { title: "Page not found" };
+
+export default function NotFound() {
+  return <Template data={siteData} path="/404" />;
+}
+`
+  );
+  add(
+    ".env.example",
+    `# Address of your live site. Used for canonical links, the sitemap and link previews.
+NEXT_PUBLIC_SITE_URL=https://www.example.com
+`
+  );
+
+  // Browser tab icon: the first letter of the logo on the accent color
+  const icon = solid(data.accentColor);
+  const letter = (data.logoText.match(/[\p{L}\p{N}]/u)?.[0] ?? "•").toUpperCase();
+  add(
+    "app/icon.svg",
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${icon.backgroundColor}"/><text x="32" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="${icon.color}">${letter}</text></svg>
 `
   );
 
   // data/types.ts
-  add("data/types.ts", rawTypes);
+  add("data/types.ts", readSource("lib", "templates", "types.ts"));
 
   // data/siteData.ts
   add(
@@ -261,14 +357,27 @@ export const siteData: BusinessData = ${JSON.stringify(data, null, 2)};
   );
 
   // components/Template.tsx
-  add("components/Template.tsx", cleanComponent);
-  add("components/shared.tsx", rewriteComponentImports(rawShared));
+  add(
+    "components/Template.tsx",
+    rewriteImports(readSource("components", "templates", relativeInsideTemplates), "../data/types")
+  );
+  add(
+    "components/shared.tsx",
+    rewriteImports(readSource("components", "templates", "shared.tsx"), "../data/types")
+  );
+  // The layouts every page is put together from
+  for (const file of fs.readdirSync(siteDir)) {
+    add(
+      `components/site/${file}`,
+      rewriteImports(readSource("components", "templates", "site", file), "../../data/types")
+    );
+  }
 
   // The license covers the template code, so it names Leafront's author, not
   // the business the site is for.
   add(
     "LICENSE",
-    fs.readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "LICENSE"), "utf8")
+    readSource("LICENSE")
   );
 
   // README.md
@@ -287,14 +396,30 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Easy Customization
+## Pages
 
-All business copy, services/offerings, pricing tiers, testimonials, FAQs, contact details, and accent colors live in a single clean file:
+${allPages(data).map((page) => `- \`${page.path}\` ${page.label}`).join("\n")}
 
-- **Business Content**: \`data/siteData.ts\`
-- **Page Design & Layout**: \`components/Template.tsx\`
-- **Story, Reviews, FAQ, Contact & Light/Dark Mode**: \`components/shared.tsx\`
-- **SEO & Fonts**: \`app/layout.tsx\`
+## Change it
+
+- **Text, prices, photos and colors:** \`data/siteData.ts\`. Add an item to \`offerings\` and it appears everywhere it belongs.
+- **Home page and choice of layouts:** \`components/Template.tsx\`. The \`layout\` list picks the menu, footer and inner pages. Swap in any other from \`components/site\`, for example \`HeaderBar\` for \`HeaderSplit\`.
+- **Page names and addresses:** \`components/site/pages.ts\`. Rename the matching folder in \`app\` too.
+- **Fonts:** \`app/layout.tsx\`
+
+The contact form opens the visitor's email app, so it needs no server. To receive messages another way, change \`components/site/contact.tsx\`.
+
+## Search engines
+
+Every page has its own title, description, canonical link, link preview and structured data (schema.org). The sitemap is at \`/sitemap.xml\` and the rules for crawlers at \`/robots.txt\`.
+
+Before you go live:
+
+1. Set your address: \`siteUrl\` in \`data/siteData.ts\`, or the \`NEXT_PUBLIC_SITE_URL\` variable. On Vercel it is found automatically.
+2. Replace the sample reviews, figures and photos with your own.
+3. Add the site to [Google Search Console](https://search.google.com/search-console) and submit the sitemap.
+
+Titles and descriptions are written from your content. To write your own, use \`seoTitle\` and \`seoDescription\` for the home page and \`pageSeo\` for the others.
 
 ## Deploy
 

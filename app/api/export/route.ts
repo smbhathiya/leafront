@@ -8,10 +8,7 @@ export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json()) as {
-      templateId?: string;
-      data?: BusinessData;
-    };
+    const body = (await req.json()) as { templateId?: string };
 
     if (!body.templateId) {
       return NextResponse.json(
@@ -28,7 +25,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const data: BusinessData = body.data || CATEGORY_DEFAULTS[template.category];
+    const data: BusinessData = {
+      ...CATEGORY_DEFAULTS[template.category],
+      accentColor: template.defaultAccent,
+      businessType: template.category,
+    };
     const { buffer, filename } = await buildNextProjectZip(template, data);
 
     return new NextResponse(Buffer.from(buffer), {
