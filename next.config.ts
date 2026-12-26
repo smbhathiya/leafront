@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    unoptimized: true,
+  },
+  outputFileTracingIncludes: {
+    "/api/export": ["./components/templates/**/*", "./lib/templates/types.ts", "./LICENSE"],
+  },
 };
 
 export default nextConfig;

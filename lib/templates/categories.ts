@@ -1,0 +1,98 @@
+import { CategoryMeta } from "./types";
+
+export const BUSINESS_CATEGORIES: CategoryMeta[] = [
+  {
+    id: "saas",
+    name: "AI & SaaS Startups",
+    shortName: "AI & SaaS",
+    description: "Developer platforms, AI tools, and high-converting cloud software.",
+    iconName: "Cpu",
+    offeringsTerm: "Core Features",
+    pricingTerm: "Subscription Plans",
+  },
+  {
+    id: "restaurant",
+    name: "Restaurants & Cafes",
+    shortName: "Dining & Cafe",
+    description: "Fine dining rooms, specialty coffee roasters, and urban kitchens.",
+    iconName: "UtensilsCrossed",
+    offeringsTerm: "Signature Menu",
+    pricingTerm: "Tasting & Catering",
+  },
+  {
+    id: "agency",
+    name: "Creative & Digital Agencies",
+    shortName: "Agency",
+    description: "Branding studios, product design teams, and growth partners.",
+    iconName: "Sparkles",
+    offeringsTerm: "Selected Work & Capabilities",
+    pricingTerm: "Engagement Models",
+  },
+  {
+    id: "real-estate",
+    name: "Real Estate & Architecture",
+    shortName: "Real Estate",
+    description: "Luxury estates, architectural monographs, and modern brokerages.",
+    iconName: "Building2",
+    offeringsTerm: "Featured Properties",
+    pricingTerm: "Advisory Services",
+  },
+  {
+    id: "healthcare",
+    name: "Health, Medical & MedSpa",
+    shortName: "Healthcare",
+    description: "Modern clinics, aesthetic dermatology, and precision dental care.",
+    iconName: "HeartPulse",
+    offeringsTerm: "Treatments & Specialties",
+    pricingTerm: "Care Plans & Memberships",
+  },
+  {
+    id: "fitness",
+    name: "Fitness, Gym & Wellness",
+    shortName: "Fitness",
+    description: "Performance clubs, boutique Pilates studios, and recovery labs.",
+    iconName: "Dumbbell",
+    offeringsTerm: "Programs & Modalities",
+    pricingTerm: "Memberships & Passes",
+  },
+  {
+    id: "ecommerce",
+    name: "E-Commerce & D2C Brands",
+    shortName: "E-Commerce",
+    description: "Flagship fashion labels, hardware launches, and artisanal goods.",
+    iconName: "ShoppingBag",
+    offeringsTerm: "Featured Collection",
+    pricingTerm: "Bundles & Editions",
+  },
+  {
+    id: "consulting",
+    name: "Law, Finance & Consulting",
+    shortName: "Consulting",
+    description: "Executive advisory, modern CFO firms, and boutique law practices.",
+    iconName: "Briefcase",
+    offeringsTerm: "Practice Areas",
+    pricingTerm: "Advisory Retainers",
+  },
+  {
+    id: "education",
+    name: "Education & Coaching",
+    shortName: "Education",
+    description: "Cohort academies, executive mentors, and creative workshops.",
+    iconName: "GraduationCap",
+    offeringsTerm: "Curriculum & Modules",
+    pricingTerm: "Enrollment Tiers",
+  },
+  {
+    id: "hospitality",
+    name: "Hospitality, Travel & Events",
+    shortName: "Hospitality",
+    description: "Boutique resorts, global summits, and curated expeditions.",
+    iconName: "Compass",
+    offeringsTerm: "Suites, Tracks & Itineraries",
+    pricingTerm: "Rates & Tickets",
+  },
+];
+
+export function getCategoryById(id: string): CategoryMeta | undefined {
+  return BUSINESS_CATEGORIES.find((c) => c.id === id);
+}
